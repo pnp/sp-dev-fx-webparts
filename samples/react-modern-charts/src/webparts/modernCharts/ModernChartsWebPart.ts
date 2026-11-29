@@ -375,7 +375,7 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
 
   protected onPropertyPaneConfigurationStart(): void {
 
-    if (this.properties.firstLoad || this.properties.chartConfig[0].columns.length <= 0 || (this.properties.chartConfig[0].list || '').length <= 0) {
+    if (this.properties.firstLoad || (this.properties.chartConfig[0].columns ?? []).length <= 0 || (this.properties.chartConfig[0].list || '').length <= 0) {
       this.context.statusRenderer.displayLoadingIndicator(this.domElement, 'First Time Configuration');
 
       this.properties.firstLoad = false;
@@ -385,7 +385,7 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
           const sites: IPropertyPaneDropdownOption[] = [];
           sites.push({ key: this.context.pageContext.web.absoluteUrl, text: 'This Site' });
           sites.push({ key: 'other', text: 'Other Site (Specify Url)' });
-          for (const item of response.value) {
+          for (const item of response.value ?? []) {
             if (this.context.pageContext.web.absoluteUrl !== item.Url) {
               sites.push({ key: item.Url, text: item.Title });
             }
@@ -396,21 +396,28 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
           return this._getListTitles(this.properties.chartConfig[0].dataurl);
         })
         .then((response2) => {
-          this.properties.listOptions = response2.value.map((list: ISPList) => {
+          this.properties.listOptions = (response2.value ?? []).map((list: ISPList) => {
             return {
               key: list.Title,
               text: list.Title
             };
           });
           this.properties.chartConfig[0].lists = this.properties.listOptions;
-          return this._getListColumns(this.properties.chartConfig[0].list, this.properties.chartConfig[0].url);
+          const listName = this.properties.chartConfig[0].list;
+          if (!listName) {
+            return Promise.resolve<ISPFields>({ value: [] });
+          }
+          return this._getListColumns(listName, this.properties.chartConfig[0].dataurl);
         })
         .then((response3) => {
-          const col: IPropertyPaneDropdownOption[] = [];
-          for (const item of response3.value) {
-            col.push({ key: item.InternalName, text: item.Title });
+          const col: IFieldProperty[] = [];
+          for (const item of response3.value ?? []) {
+            col.push({ key: item.InternalName, text: item.Title, fieldtype: item.TypeAsString });
           }
           this._columnOptions = col;
+          if (col.length > 0) {
+            this.properties.chartConfig[0].columns = col;
+          }
           this.colsDisabled = false;
           this.listDisabled = false;
           this.context.propertyPane.refresh();
@@ -447,6 +454,9 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
     ];
 
     for (let _i = 0; _i < this.properties.numCharts; _i++) {
+      if (!this.properties.chartConfig?.[_i]) {
+        continue;
+      }
       columnPropertyOptions.push(
         {
           groupName: "Chart " + (_i + 1) + " Configuration",
@@ -475,7 +485,7 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
             }),
             PropertyPaneDropdown('chartConfig[' + _i + ']["url"]', {
               label: 'Chart Data Source',
-              options: this.properties.siteOptions
+              options: this.properties.siteOptions ?? []
             }),
             PropertyPaneTextField('chartConfig[' + _i + ']["dataurl"]', {
               label: 'Chart Site Url (i.e. https://contoso.sharepoint.com/path)',
@@ -483,22 +493,22 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
             }),
             PropertyPaneDropdown('chartConfig[' + _i + ']["list"]', {
               label: 'List Data Source',
-              options: this.properties.chartConfig[_i].lists,
+              options: this.properties.chartConfig[_i].lists ?? [],
               disabled: this.properties.chartConfig[_i].listsDisabled
             }),
             PropertyPaneDropdown('chartConfig[' + _i + ']["col1"]', {
               label: 'Label Column',
-              options: this.properties.chartConfig[_i].columns,
+              options: this.properties.chartConfig[_i].columns ?? [],
               disabled: this.properties.chartConfig[_i].colsDisabled
             }),
             PropertyPaneDropdown('chartConfig[' + _i + ']["col2"]', {
               label: 'Data Column',
-              options: this.properties.chartConfig[_i].columns,
+              options: this.properties.chartConfig[_i].columns ?? [],
               disabled: this.properties.chartConfig[_i].colsDisabled
             }),
             PropertyPaneDropdown('chartConfig[' + _i + ']["unique"]', {
               label: 'Unique Identifier',
-              options: this.properties.chartConfig[_i].columns,
+              options: this.properties.chartConfig[_i].columns ?? [],
               disabled: this.properties.chartConfig[_i].colsDisabled
             }),
             PropertyPaneDropdown('chartConfig[' + _i + ']["act"]', {
@@ -530,6 +540,9 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
 
     return this.context.spHttpClient.get(this.context.pageContext.web.absoluteUrl + `/_api/Site/RootWeb?$select=Title,Url`, SPHttpClient.configurations.v1)
       .then((response: SPHttpClientResponse) => {
+        if (!response.ok) {
+          throw new Error(`Request failed: ${response.status} ${response.statusText}`);
+        }
         return response.json();
       });
   }
@@ -537,6 +550,9 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
   private _getSites(rootWebUrl: string): Promise<ISPSites> {
     return this.context.spHttpClient.get(rootWebUrl + `/_api/web/webs?$select=Title,Url`, SPHttpClient.configurations.v1)
       .then((response: SPHttpClientResponse) => {
+        if (!response.ok) {
+          throw new Error(`Request failed: ${response.status} ${response.statusText}`);
+        }
         return response.json();
       });
   }
@@ -544,20 +560,28 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
   private _getListTitles(site: string): Promise<ISPLists> {
     return this.context.spHttpClient.get(site + `/_api/web/lists?$filter=Hidden eq false and BaseType eq 0`, SPHttpClient.configurations.v1)
       .then((response: SPHttpClientResponse) => {
+        if (!response.ok) {
+          throw new Error(`Request failed: ${response.status} ${response.statusText}`);
+        }
         return response.json();
       });
   }
 
   private _getListColumns(listName: string | undefined, listsite: string): Promise<ISPFields> {
-    return this.context.spHttpClient.get(listsite + `/_api/web/lists/GetByTitle('${listName}')/Fields?$filter=Hidden eq false and ReadOnlyField eq false and TypeAsString ne 'User' and TypeAsString ne 'Lookup'`, SPHttpClient.configurations.v1)
+    const encodedListName = encodeURIComponent((listName ?? '').replace(/'/g, "''"));
+    return this.context.spHttpClient.get(listsite + `/_api/web/lists/GetByTitle('${encodedListName}')/Fields?$filter=Hidden eq false and ReadOnlyField eq false and TypeAsString ne 'User' and TypeAsString ne 'Lookup'`, SPHttpClient.configurations.v1)
       .then((response: SPHttpClientResponse) => {
+        if (!response.ok) {
+          throw new Error(`Request failed: ${response.status} ${response.statusText}`);
+        }
         return response.json();
       });
   }
 
   public getData(chartConfig: ChartConfiguration): Promise<ISPListItems> {
     const urlparttax = '&$select=*,TaxCatchAll/Term,TaxCatchAll/ID&$expand=TaxCatchAll';
-    const resturl = `/_api/web/lists/GetByTitle(\'${chartConfig.list}\')/items?$orderby=Id desc&$limit=10&$top=${this.properties.maxResults}`;
+    const encodedListName = encodeURIComponent((chartConfig.list ?? '').replace(/'/g, "''"));
+    const resturl = `/_api/web/lists/GetByTitle(\'${encodedListName}\')/items?$orderby=Id desc&$limit=10&$top=${this.properties.maxResults}`;
     let requesturl = chartConfig.dataurl + resturl;
 
     if (!!chartConfig.hasTaxField) {
@@ -565,6 +589,9 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
     }
     return this.context.spHttpClient.get(requesturl, SPHttpClient.configurations.v1)
       .then((response: SPHttpClientResponse) => {
+        if (!response.ok) {
+          throw new Error(`Request failed: ${response.status} ${response.statusText}`);
+        }
         return response.json();
       });
   }
@@ -572,7 +599,7 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
   private _updateListTitles(siteUrl: string, _chartConfig: ChartConfiguration): void {
     this._getListTitles(siteUrl).then((response) => {
       const respLists: IPropertyPaneDropdownOption[] = [];
-      for (const item of response.value) {
+      for (const item of response.value ?? []) {
         respLists.push({ key: item.Title, text: item.Title });
       }
       this._dropdownOptions = respLists;
@@ -587,8 +614,7 @@ export default class ModernChartsWebPart extends BaseClientSideWebPart<IModernCh
   private _updateListColumns(siteUrl: string, listName: string, _chartConfig: ChartConfiguration): void {
     this._getListColumns(listName, siteUrl).then((response) => {
       const respLists: IFieldProperty[] = [];
-      console.log(response.value);
-      for (const item of response.value) {
+      for (const item of response.value ?? []) {
         respLists.push({
           key: item.InternalName,
           text: item.Title,

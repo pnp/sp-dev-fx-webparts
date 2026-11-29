@@ -90,7 +90,7 @@ Current Data Functions:
 
 Version|Date|Comments
 -------|----|--------
-1.0.0.5|November 17, 2026|Upgrade to SPFx 1.24.1
+1.0.0.5|November 29, 2026|Upgrade to SPFx 1.24.1
 1.0.0.4|October 19, 2021| Fix values of managed metadata fields
 1.0.0.3|July 30, 2020| Support for Managed Metadata Field(Single) as Label
 1.0.0.2|February 09, 2020| Upgrade to SPFx 1.10.0
