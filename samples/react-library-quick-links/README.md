@@ -81,7 +81,7 @@ The web part uses the authenticated SharePoint REST API through `SPHttpClient` a
 
 ```powershell
 git clone https://github.com/pnp/sp-dev-fx-webparts.git
-Set-Location sp-dev-fx-webparts\samples\library-quick-links
+Set-Location sp-dev-fx-webparts\samples\react-library-quick--links
 npm install
 ```
 
