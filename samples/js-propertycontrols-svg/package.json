@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@microsoft/rush-stack-compiler-3.9": "0.4.47",
-    "@microsoft/sp-build-web": "1.13.0",
+    "@microsoft/sp-build-web": "1.24.2",
     "@microsoft/sp-module-interfaces": "1.13.0",
     "@microsoft/sp-tslint-rules": "1.13.0",
     "@types/chai": "4.3.0",
