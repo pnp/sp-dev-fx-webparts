@@ -1,18 +1,3 @@
----
-page_type: sample
-products:
-- office-sp
-languages:
-- javascript
-- typescript
-extensions:
-  contentType: samples
-  technologies:
-  - SharePoint Framework
-  platforms:
-  - react
-  createdDate: 3/1/2017 12:00:00 AM
----
 # Modern Charts
 
 ## Summary
@@ -81,8 +66,8 @@ Current Data Functions:
 
 ## Contributors
 
-* [Jeremy Coleman](https://github.com/jcoleman-pcprofessional) 
-* [Peter Paul Kirschner](https://github.com/petkir) 
+* [Jeremy Coleman](https://github.com/jcoleman-pcprofessional)
+* [Peter Paul Kirschner](https://github.com/petkir)
 * [Abderahman Moujahid](https://github.com/Abderahman88)
 * [Aimery Thomas](https://github.com/a1mery)
 
@@ -91,35 +76,35 @@ Current Data Functions:
 Version|Date|Comments
 -------|----|--------
 1.0.0.5|November 29, 2026|Upgrade to SPFx 1.24.1
-1.0.0.4|October 19, 2021| Fix values of managed metadata fields
-1.0.0.3|July 30, 2020| Support for Managed Metadata Field(Single) as Label
-1.0.0.2|February 09, 2020| Upgrade to SPFx 1.10.0
+1.0.0.4|October 19, 2021|Fix values of managed metadata fields
+1.0.0.3|July 30, 2020|Support for Managed Metadata Field(Single) as Label
+1.0.0.2|February 09, 2020|Upgrade to SPFx 1.10.0
 1.0.0.1|April 25, 2018|Update to SPFx 1.4.1
 1.0.0.0|February 11, 2017|Initial release
 
 ## Prerequisites
 
-- SharePoint Online tenant with Office Graph content-enabled
+* SharePoint Online tenant with Office Graph content-enabled
 
 ## Minimal Path to Awesome
 
-- clone this repo
-- `npm i`
-- `npm run start` (heft start)
-- update the `initialPage` in `config/serve.json` with your tenant URL
-- `npm run build` to produce `sharepoint/solution/modern-charts.sppkg`
+* clone this repo
+* `npm i`
+* `npm run start` (heft start)
+* update the `initialPage` in `config/serve.json` with your tenant URL
+* `npm run build` to produce `sharepoint/solution/modern-charts.sppkg`
 
->  This sample can also be opened with [VS Code Remote Development](https://code.visualstudio.com/docs/remote/remote-overview). Visit https://aka.ms/spfx-devcontainer for further instructions.
+> This sample can also be opened with [VS Code Remote Development](https://code.visualstudio.com/docs/remote/remote-overview). Visit <https://aka.ms/spfx-devcontainer> for further instructions.
 
 ## Features
 
 Sample Web Parts in this solution illustrate the following concepts on top of the SharePoint Framework:
 
-- using React for building SharePoint Framework Client-Side Web Parts
-- using Fluent UI React components for building user experience consistent with SharePoint and Office
-- communicating with SharePoint using its REST API
-- passing Web Part properties to React components
-- building dynamic web part properties
+* using React for building SharePoint Framework Client-Side Web Parts
+* using Fluent UI React components for building user experience consistent with SharePoint and Office
+* communicating with SharePoint using its REST API
+* passing Web Part properties to React components
+* building dynamic web part properties
 
 ## Help
 
@@ -140,6 +125,5 @@ Finally, if you have an idea for improvement, [make a suggestion](https://github
 ## Disclaimer
 
 **THIS CODE IS PROVIDED *AS IS* WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.**
-
 
 ![](https://m365-visitor-stats.azurewebsites.net/sp-dev-fx-webparts/samples/react-modern-charts)
