@@ -33,7 +33,7 @@
     "@microsoft/eslint-config-spfx": "1.15.2",
     "@microsoft/sp-build-web": "1.15.2",
     "@types/webpack-env": "~1.15.2",
-    "ajv": "^6.12.5",
+    "ajv": "^6.14.0",
     "gulp": "4.0.2",
     "typescript": "4.5.5",
     "@types/react": "16.9.51",
