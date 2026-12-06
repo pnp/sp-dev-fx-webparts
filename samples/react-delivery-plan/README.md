@@ -202,11 +202,6 @@ The web part responds to SharePoint's site theme. All neutral colours (text, bac
 | Title | `Delivery Plan` | Heading displayed above the dashboard |
 | Subtitle | *(empty)* | Optional sub-heading (e.g. project name or date range) |
 
-## Solution
-
-| Solution | Author(s) |
-|---|---|
-| react-delivery-plan | [Sudeep Ghatak](https://github.com/sudeepghatak) ([@sudeepghatak](https://twitter.com/sudeepghatak)), Theta |
 
 ## Help
 
