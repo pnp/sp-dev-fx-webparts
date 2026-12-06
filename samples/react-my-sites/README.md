@@ -1,20 +1,3 @@
----
-page_type: sample
-products:
-- office-sp
-languages:
-- javascript
-- typescript
-extensions:
-  contentType: samples
-  technologies:
-  - SharePoint Framework
-  - Microsoft Graph
-  platforms:
-  - React
-  createdDate: 4/9/2020 12:00:00 AM
----
-
 # My Sites
 
 ## Summary
