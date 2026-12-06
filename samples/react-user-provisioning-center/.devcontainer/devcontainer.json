@@ -11,7 +11,8 @@
   },
   "forwardPorts": [
     4321,
-    35729
+    35729,
+    5432
   ],
   "portsAttributes": {
     "4321": {
@@ -19,6 +20,11 @@
       "label": "Manifest",
       "onAutoForward": "silent",
       "requireLocalPort": true
+    },
+    "5432": {
+      "protocol": "https",
+      "label": "Workbench",
+      "onAutoForward": "silent"
     },
     "35729": {
       "protocol": "https",
