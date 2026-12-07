@@ -35,7 +35,7 @@ grid-template-columns: unset;
     <div class="hero-link">{{ .Params.link }}</div>
 </section>
 
-{{ $raw := index .Site.Data "all-samples" }}
+{{ $raw := index hugo.Data "all-samples" }}
 {{/* if data is a map, turn into a slice: uncomment next line */}}
 {{/* $raw = $raw | values */}}
 

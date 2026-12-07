@@ -8,7 +8,7 @@
             </header>
         </li>
         {{ $datafile := .Params.datafile }}
-        {{ $data := index .Site.Data $datafile }}
+        {{ $data := index hugo.Data $datafile }}
         {{ range $data }}
         <li>
 

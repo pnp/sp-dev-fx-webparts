@@ -2,7 +2,7 @@ siteTitle = "SPFx Samples"
 title = "SPFx Samples"
 baseURL = "https://pnp.github.io/sp-dev-fx-webparts/"
 canonifyURLs = true
-languageCode = "en-us"
+locale = "en-us"
 theme = "pnp-hugo-theme"
 publishDir = "docs"
 
