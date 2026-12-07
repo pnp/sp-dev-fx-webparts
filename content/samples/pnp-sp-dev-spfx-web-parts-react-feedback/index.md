@@ -7,7 +7,7 @@ sampleName: "pnp-sp-dev-spfx-web-parts-react-feedback"
 thumbnail: "/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-feedback.webp"
 images: ["/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-feedback.webp"]
 thumbnailAlt: "Feedback Web Part"
-lastmod: "2021-03-03T00:00:00.000Z"
+lastmod: "2026-11-12T00:00:00.000Z"
 tags: []
 categories: []
 openInGalleryUrl: "/sp-dev-fx-webparts/?sample=pnp-sp-dev-spfx-web-parts-react-feedback"

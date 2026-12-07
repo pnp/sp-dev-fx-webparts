@@ -7,7 +7,7 @@ sampleName: "pnp-sp-dev-spfx-web-parts-react-organization-chart"
 thumbnail: "/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-organization-chart.webp"
 images: ["/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-organization-chart.webp"]
 thumbnailAlt: "Organization Chart Web Part"
-lastmod: "2025-12-30T00:00:00.000Z"
+lastmod: "2026-10-28T00:00:00.000Z"
 tags: []
 categories: []
 openInGalleryUrl: "/sp-dev-fx-webparts/?sample=pnp-sp-dev-spfx-web-parts-react-organization-chart"

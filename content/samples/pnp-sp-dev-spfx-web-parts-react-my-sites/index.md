@@ -7,7 +7,7 @@ sampleName: "pnp-sp-dev-spfx-web-parts-react-my-sites"
 thumbnail: "/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-my-sites.webp"
 images: ["/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-my-sites.webp"]
 thumbnailAlt: "My Sites Web Part"
-lastmod: "2020-08-30T00:00:00.000Z"
+lastmod: "2026-11-19T00:00:00.000Z"
 tags: []
 categories: []
 openInGalleryUrl: "/sp-dev-fx-webparts/?sample=pnp-sp-dev-spfx-web-parts-react-my-sites"

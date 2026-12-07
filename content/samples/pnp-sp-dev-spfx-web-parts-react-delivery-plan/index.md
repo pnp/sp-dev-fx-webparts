@@ -7,7 +7,7 @@ sampleName: "pnp-sp-dev-spfx-web-parts-react-delivery-plan"
 thumbnail: "/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-delivery-plan.webp"
 images: ["/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-delivery-plan.webp"]
 thumbnailAlt: "Delivery Plan"
-lastmod: "2026-08-26T00:00:00.000Z"
+lastmod: "2026-11-22T00:00:00.000Z"
 tags: []
 categories: []
 openInGalleryUrl: "/sp-dev-fx-webparts/?sample=pnp-sp-dev-spfx-web-parts-react-delivery-plan"

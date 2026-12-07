@@ -7,7 +7,7 @@ sampleName: "pnp-sp-dev-spfx-web-parts-react-modern-charts"
 thumbnail: "/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-modern-charts.webp"
 images: ["/sp-dev-fx-webparts/images/thumbnails/pnp-sp-dev-spfx-web-parts-react-modern-charts.webp"]
 thumbnailAlt: "Modern Charts"
-lastmod: "2021-10-19T00:00:00.000Z"
+lastmod: "2026-11-29T00:00:00.000Z"
 tags: []
 categories: []
 openInGalleryUrl: "/sp-dev-fx-webparts/?sample=pnp-sp-dev-spfx-web-parts-react-modern-charts"

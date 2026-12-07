@@ -9,7 +9,7 @@
     "gitHubAccount": "Abderahman88",
     "name": "Abderahman Moujahid",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/abderahman88.beeaab590de7.webp",
-    "avatarSourceUrl": "https://avatars.githubusercontent.com/u/36161889?s=460&u=afdd5f6681bc375ee3811482dec79824c12d8170&v=4"
+    "avatarSourceUrl": "https://github.com/Abderahman88.png"
   },
   {
     "gitHubAccount": "AbhishekGarg",
@@ -43,7 +43,7 @@
   },
   {
     "gitHubAccount": "albegut",
-    "name": "Alberto Gutierrez perez",
+    "name": "Alberto Gutierrez",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/albegut.474e68c10a82.webp",
     "avatarSourceUrl": "https://github.com/albegut.png"
   },
@@ -76,6 +76,12 @@
     "name": "Alison Collins",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/reactintern.c057572afd45.webp",
     "avatarSourceUrl": "https://github.com/ReactIntern.png"
+  },
+  {
+    "gitHubAccount": "anandragav",
+    "name": "Anand Vijayaragavan",
+    "pictureUrl": "/sp-dev-fx-webparts/images/avatars/anandragav.6dbb9b1e5307.webp",
+    "avatarSourceUrl": "https://github.com/anandragav.png"
   },
   {
     "gitHubAccount": "aaclage",
@@ -135,7 +141,7 @@
     "gitHubAccount": "arunkumarperumal",
     "name": "Arun Kumar Perumal",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/arunkumarperumal.ae5061c4e344.webp",
-    "avatarSourceUrl": "https://avatars.githubusercontent.com/u/39132298?v=4"
+    "avatarSourceUrl": "https://github.com/arunkumarperumal.png"
   },
   {
     "gitHubAccount": "ashokswain7",
@@ -339,7 +345,7 @@
     "gitHubAccount": "dips365",
     "name": "Dipen Shah",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/dips365.cebf0a5aa7dd.webp",
-    "avatarSourceUrl": "https://avatars.githubusercontent.com/u/40450958?s=460&u=77f108fb56adbed4f87304f15ce71033df667aaf&v=4"
+    "avatarSourceUrl": "https://github.com/dips365.png"
   },
   {
     "gitHubAccount": "divya-akula",
@@ -363,7 +369,7 @@
     "gitHubAccount": "DonKirkham",
     "name": "Don Kirkham",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/donkirkham.831826bf34b4.webp",
-    "avatarSourceUrl": "https://github.com/DonKirkham.png"
+    "avatarSourceUrl": "https://avatars.githubusercontent.com/u/8630351?s=460&u=669abb2aac55f383a318d3ca6b1cb13467cada59&v=4"
   },
   {
     "gitHubAccount": "ejazhussain",
@@ -373,7 +379,7 @@
   },
   {
     "gitHubAccount": "Eli-Schei",
-    "name": "Eli H. Schei",
+    "name": "Eli Schei",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/eli-schei.3680818ac120.webp",
     "avatarSourceUrl": "https://github.com/Eli-Schei.png"
   },
@@ -559,7 +565,7 @@
   },
   {
     "gitHubAccount": "jtlivio",
-    "name": "Joao Livio",
+    "name": "João Livio",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/jtlivio.969fe0dcec53.webp",
     "avatarSourceUrl": "https://github.com/jtlivio.png"
   },
@@ -814,6 +820,12 @@
     "name": "mrkhandev",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/mrkhandev.6c1d0d9b6db5.webp",
     "avatarSourceUrl": "https://github.com/mrkhandev.png"
+  },
+  {
+    "gitHubAccount": "afahru",
+    "name": "Muhamad Fahrurrozi",
+    "pictureUrl": "/sp-dev-fx-webparts/images/avatars/afahru.1607a0b10666.webp",
+    "avatarSourceUrl": "https://github.com/afahru.png"
   },
   {
     "gitHubAccount": "NaderHadjebi",
@@ -1134,10 +1146,10 @@
     "avatarSourceUrl": "https://github.com/sauslash.png"
   },
   {
-    "gitHubAccount": "Saurabh7019",
+    "gitHubAccount": "saurabh7019",
     "name": "Saurabh Tripathi",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/saurabh7019.1c80cfa0d82a.webp",
-    "avatarSourceUrl": "https://github.com/Saurabh7019.png"
+    "avatarSourceUrl": "https://github.com/saurabh7019.png"
   },
   {
     "gitHubAccount": "sebastienlevert",
@@ -1194,10 +1206,10 @@
     "avatarSourceUrl": "https://github.com/SlowRobot.png"
   },
   {
-    "gitHubAccount": "SmitaNachan",
+    "gitHubAccount": "smitanachan",
     "name": "Smita Nachan",
-    "pictureUrl": "/sp-dev-fx-webparts/images/avatars/smitanachan.b0ed0c43999e.webp",
-    "avatarSourceUrl": "https://github.com/SmitaNachan.png"
+    "pictureUrl": "/sp-dev-fx-webparts/images/avatars/smitanachan.b124827659cc.webp",
+    "avatarSourceUrl": "https://github.com/smitanachan.png"
   },
   {
     "gitHubAccount": "StfBauer",
@@ -1372,5 +1384,11 @@
     "name": "Zach Roberts",
     "pictureUrl": "/sp-dev-fx-webparts/images/avatars/zachroberts8668.1117540c9446.webp",
     "avatarSourceUrl": "https://github.com/zachroberts8668.png"
+  },
+  {
+    "gitHubAccount": "zeyadelmaghraby",
+    "name": "Zeyad Elmaghraby",
+    "pictureUrl": "/sp-dev-fx-webparts/images/avatars/zeyadelmaghraby.e115b7ad916a.webp",
+    "avatarSourceUrl": "https://github.com/zeyadelmaghraby.png"
   }
 ]
