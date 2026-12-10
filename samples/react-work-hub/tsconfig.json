@@ -1,0 +1,14 @@
+{
+  "extends": "./node_modules/@microsoft/spfx-web-build-rig/profiles/default/tsconfig-base.json",
+  "compilerOptions": {
+    // PnPjs pages list items with an async iterator (for await), which needs these type definitions.
+    "lib": ["dom", "es5", "es2015.core", "es2015.collection", "es2015.iterable", "es2015.promise", "es2015.proxy", "es2015.symbol", "es2018.asynciterable", "es2018.asyncgenerator"]
+  },
+  "watchOptions": {
+    // Prevent the TypeScript watch program from re-triggering incremental builds
+    // when the copilot-agent task regenerates its outputs (temp/copilot staging
+    // and the teams/<agent>.zip package) on every build, which otherwise causes
+    // an infinite build loop during `heft start` / `heft build-watch`.
+    "excludeDirectories": ["**/teams", "**/temp/copilot"]
+  }
+}

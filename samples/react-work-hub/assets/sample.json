@@ -1,0 +1,64 @@
+[
+  {
+    "name": "pnp-sp-dev-spfx-web-parts-react-work-hub",
+    "source": "pnp",
+    "title": "Work Hub",
+    "shortDescription": "A full-page \"my day\" app that reads a timesheet, support requests and invoices lists with PnPjs v4 and shows hours per project, latest requests, invoice outcomes and what needs your attention.",
+    "url": "https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/react-work-hub",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/react-work-hub",
+    "longDescription": [
+      "Work Hub reads three SharePoint lists with PnPjs v4 (SPFx behavior, selective imports, async-iterator paging) and shows them as one branded page. In read mode it can cover the whole window with its own side menu and header, built from the site's Quick Launch, the lists' views, SharePoint search and the user's profile photo. Includes loading, empty and error states, Jest tests for the summary logic, and a CLI for Microsoft 365 script that creates the lists with sample data."
+    ],
+    "creationDateTime": "2026-12-10",
+    "updateDateTime": "2026-12-10",
+    "products": [
+      "SharePoint"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "SPFx-WebPart"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.24.0"
+      }
+    ],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/sp-dev-fx-webparts/raw/main/samples/react-work-hub/assets/work-hub.png",
+        "alt": "Web Part Preview"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "adrii0113",
+        "pictureUrl": "https://github.com/adrii0113.png",
+        "name": "Adrián Calleja Polanco"
+      }
+    ],
+    "references": [
+      {
+        "name": "Build your first SharePoint client-side web part",
+        "description": "Client-side web parts are client-side components that run in the context of a SharePoint page.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/get-started/build-a-hello-world-web-part"
+      },
+      {
+        "name": "PnPjs: getting started with SPFx",
+        "description": "Use PnPjs in SharePoint Framework solutions with the SPFx behavior.",
+        "url": "https://pnp.github.io/pnpjs/getting-started/"
+      },
+      {
+        "name": "CLI for Microsoft 365",
+        "description": "Manage Microsoft 365 and SharePoint Framework projects from the command line.",
+        "url": "https://pnp.github.io/cli-microsoft365/"
+      }
+    ]
+  }
+]
