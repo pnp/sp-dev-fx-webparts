@@ -1,0 +1,8 @@
+{
+  "extends": "@microsoft/spfx-web-build-rig/profiles/default/config/jest.config.json",
+  "coverageProvider": "babel",
+  "moduleNameMapper": {
+    "^SpfxPermissionAuditWebPartStrings$": "<rootDir>/config/jest/strings.cjs",
+    "^AuditUiStrings$": "<rootDir>/config/jest/ui-strings.cjs"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "kn-m365-spfx-permission-audit",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "heft test --clean --production && heft package-solution --production",
+    "test": "heft test --clean",
+    "clean": "heft clean",
+    "eject-webpack": "heft eject-webpack",
+    "start": "heft start --clean",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@emotion/css": "^11.13.5",
+    "@fluentui/react-components": "^9.70.0",
+    "@fluentui/react-icons": "2.0.314",
+    "@microsoft/sp-component-base": "1.24.2",
+    "@microsoft/sp-core-library": "1.24.2",
+    "@microsoft/sp-http": "1.24.2",
+    "@microsoft/sp-loader": "1.24.2",
+    "@microsoft/sp-lodash-subset": "1.24.2",
+    "@microsoft/sp-property-pane": "1.24.2",
+    "@microsoft/sp-webpart-base": "1.24.2",
+    "@spfx-permission-audit/audit-core": "file:../../packages/audit-core",
+    "@spfx-permission-audit/audit-services": "file:../../packages/audit-services",
+    "@spfx-permission-audit/audit-ui": "file:../../packages/audit-ui",
+    "@spteck/spfx-react-controls": "^1.0.0",
+    "jotai": "^2.13.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-error-boundary": "^6.0.0",
+    "tslib": "2.3.1"
+  },
+  "devDependencies": {
+    "@microsoft/eslint-config-spfx": "1.24.2",
+    "@microsoft/eslint-plugin-spfx": "1.24.2",
+    "@microsoft/sp-module-interfaces": "1.24.2",
+    "@microsoft/spfx-heft-plugins": "1.24.2",
+    "@microsoft/spfx-web-build-rig": "1.24.2",
+    "@rushstack/heft": "1.3.2",
+    "@testing-library/react": "^16.3.0",
+    "@types/jest": "30.0.0",
+    "@types/react": "18.2.79",
+    "@types/react-dom": "18.2.25",
+    "@types/webpack-env": "~1.15.2",
+    "css-loader": "~7.1.2",
+    "esbuild": "^0.25.0",
+    "eslint": "9.37.0",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "prettier": "^3.6.2",
+    "typescript": "~5.8.0"
+  },
+  "overrides": {
+    "@rushstack/heft": "1.3.2",
+    "qs": ">=6.15.2",
+    "serialize-javascript": "^7.1.3",
+    "uuid": ">=11.1.1"
+  },
+  "resolutions": {
+    "@types/react": "18.2.79"
+  }
+}
