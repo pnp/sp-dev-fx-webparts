@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "kn-m365-spfx-permission-audit",
+    "environment": "spo",
+    "packageManager": "npm",
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "SpfxPermissionAudit",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.15.0",
+    "sdksVersions": {},
+    "version": "1.24.1",
+    "libraryName": "kn-m-365-spfx-permission-audit",
+    "libraryId": "3960ed52-5629-4ea2-bcd9-87e0691ebcc1",
+    "solutionShortDescription": "kn-m365-spfx-permission-audit description",
+    "skipFeatureDeployment": true
+  }
+}

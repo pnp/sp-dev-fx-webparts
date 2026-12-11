@@ -1,0 +1,25 @@
+{
+  "extends": "./node_modules/@microsoft/spfx-web-build-rig/profiles/default/tsconfig-base.json",
+  "compilerOptions": {
+    // Required by the shared build rig: it still compiles with
+    // moduleResolution=node10 and target=ES5, which TypeScript 6.x flags
+    // as deprecated (to be removed in TypeScript 7.0). See https://aka.ms/ts6
+    "ignoreDeprecations": "5.0",
+    "lib": ["dom", "es2020", "es2021.intl"],
+
+    "paths": {
+      "@spteck/spfx-react-controls/spfx": [
+        "./node_modules/@spteck/spfx-react-controls/dist/spfx"
+      ]
+    }
+  },
+  // Declares the shared UI's localized strings module (AuditUiStrings).
+  "files": ["node_modules/@spfx-permission-audit/audit-ui/loc/mystrings.d.ts"],
+  "watchOptions": {
+    // Prevent the TypeScript watch program from re-triggering incremental builds
+    // when the copilot-agent task regenerates its outputs (temp/copilot staging
+    // and the teams/<agent>.zip package) on every build, which otherwise causes
+    // an infinite build loop during `heft start` / `heft build-watch`.
+    "excludeDirectories": ["**/teams", "**/temp/copilot"]
+  }
+}

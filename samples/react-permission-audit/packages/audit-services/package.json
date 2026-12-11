@@ -1,0 +1,21 @@
+{
+  "name": "@spfx-permission-audit/audit-services",
+  "version": "0.1.0",
+  "private": true,
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "peerDependencies": {
+    "@spfx-permission-audit/audit-core": "*"
+  },
+  "devDependencies": {
+    "@spfx-permission-audit/audit-core": "file:../audit-core",
+    "typescript": "~5.8.0"
+  }
+}

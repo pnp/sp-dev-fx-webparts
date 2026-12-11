@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# Build artifacts
+**/lib/
+**/lib-commonjs/
+**/dist/
+**/temp/
+**/release/
+**/sharepoint/
+**/jest-output/
+**/coverage/
+**/.cache/
+
+# Lock files
+package-lock.json
+
+# OS files
+.DS_Store
+
+# The repository root .gitignore excludes `packages/`; this sample's
+# monorepo source lives there and must be included.
+!packages/
