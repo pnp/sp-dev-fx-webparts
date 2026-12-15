@@ -21,7 +21,7 @@ import {
 } from '@fluentui/react';
 import { getTheme } from '@fluentui/react/lib/Styling';
 import { WebPartTitle } from '@pnp/spfx-controls-react/lib/WebPartTitle';
-import { ThemeProvider } from '@fluentui/react-theme-provider';
+import { ThemeProvider } from '@fluentui/react';
 import { Placeholder } from '@pnp/spfx-controls-react/lib/Placeholder';
 
 interface ICTabState {

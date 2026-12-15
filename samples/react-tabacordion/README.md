@@ -3,7 +3,7 @@
 ## Summary
 
 - This Web Part allows users to create content in Tab or Accordion format with rich editing capabilities.
-- Built on modern SPFx 1.20+ and Fluent UI React components for seamless SharePoint integration.
+- Built on modern SPFx 1.24+ and Fluent UI React components for seamless SharePoint integration.
 - Responsive design automatically switches to Accordion view on mobile devices.
 - Extensive personalization options including audience targeting and multi-language support.
 - Deep linking capabilities for easy sharing of specific tabs.
@@ -16,8 +16,8 @@
 
 ## Compatibility
 
-![SPFx 1.20.0](https://img.shields.io/badge/SPFx-1.20.0-green.svg)
-![Node.js v16 | v18](https://img.shields.io/badge/Node.js-v16%20%7C%20v18-green.svg)
+![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2-green.svg)
+![Node.js v22 | v24 | v26](https://img.shields.io/badge/Node.js-v22%20%7C%20v24%20%7C%20v26-green.svg)
 ![Compatible with SharePoint Online](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
 ![Does not work with SharePoint 2019](https://img.shields.io/badge/SharePoint%20Server%202019-Incompatible-red.svg)
 ![Hosted Workbench Compatible](https://img.shields.io/badge/Hosted%20Workbench-Compatible-green.svg)
@@ -81,6 +81,7 @@ This enhanced web part includes the following features:
 
 - [Nicolas Kheirallah](https://github.com/nicolaskheirallah)
 - [Arun Kumar Perumal](https://github.com/arunkumarperumal)
+- [Saurabh Tripathi](https://github.com/saurabh7019)
 
 ## Version history
 
@@ -89,13 +90,14 @@ Version|Date|Comments
 1.0|March 30, 2022|Initial release
 2.0|March 2025|Major update with modern SPFx, Fluent UI, and advanced features
 2.1|March 2025|Added comprehensive styling and typography controls
+2.2|December 2026|Upgraded to SPFx 1.24.2 (Heft toolchain) and React 18
 
 ## Minimal path to awesome
 
 - Clone this repository
 - In the command-line run:
   - `npm install`
-  - `gulp serve`
+  - `npm run start`
 
 For Microsoft Graph features:
 
