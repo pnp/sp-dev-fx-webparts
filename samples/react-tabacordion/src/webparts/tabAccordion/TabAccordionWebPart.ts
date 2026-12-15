@@ -200,7 +200,7 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
 
   private _handleThemeChangedEvent(args: ThemeChangedEventArgs): void {
     this._themeVariant = args.theme;
-    this.render();
+    void this.render();
   }
 
   private async loadListData(): Promise<void> {
@@ -228,7 +228,7 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
       this.properties.tabs = tabs;
 
       // Re-render the web part
-      this.render();
+      void this.render();
     } catch (error) {
       console.error('Error loading list data:', error);
       // Handle error (could show a message on the web part)
@@ -347,7 +347,7 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
             // Store the user's language preference
             localStorage.setItem('preferredLanguage', language);
             // Force re-render
-            this.render();
+            void this.render();
           }
         }
       );
@@ -701,7 +701,7 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
                     this.properties.contentFontSize = 16;
                     this.properties.contentFontFamily = '"Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif';
 
-                    this.render();
+                    void this.render();
                   }
                 })
               ]
