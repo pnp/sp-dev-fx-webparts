@@ -1,0 +1,237 @@
+.bookmarks {
+  --accent: #0f6cbd;
+  --cols: 3;
+  color: inherit;
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;   // keeps the add button on the right even with the title hidden
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .heading {
+    margin: 0 auto 0 0;          // takes the free space so the add button sits far right
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .muted { color: rgba(96, 96, 96, 0.9); margin: 6px 0; }
+  .error { color: #a4262c; margin: 6px 0; }
+
+  // ---- buttons --------------------------------------------------------------
+  .addBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    color: var(--accent);
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  }
+
+  .primaryBtn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled { opacity: 0.6; cursor: default; }
+    &:hover:not(:disabled) { filter: brightness(0.95); }
+  }
+
+  .ghostBtn {
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    background: transparent;
+    color: inherit;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 13px;
+    cursor: pointer;
+
+    &:disabled { opacity: 0.6; cursor: default; }
+  }
+
+  // ---- add / edit form ------------------------------------------------------
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.55);
+    margin-bottom: 10px;
+  }
+
+  .input {
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+  }
+
+  .formError { color: #a4262c; font-size: 12px; margin: 0; }
+  .formActions { display: flex; gap: 8px; }
+
+  .moreBtn {
+    margin-top: 10px;
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 2px;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  // ---- empty / setup --------------------------------------------------------
+  .empty, .setup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 20px 12px;
+  }
+
+  .emptyIcon, .setupIcon {
+    font-size: 28px;
+    color: var(--marker-color, color-mix(in srgb, var(--accent) 55%, grey));
+  }
+
+  // ---- items ----------------------------------------------------------------
+  .grid { list-style: none; margin: 0; padding: 0; }
+
+  .marker {
+    border: none;
+    background: transparent;
+    color: var(--marker-color, var(--accent));
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.1s ease, filter 0.1s ease;
+
+    &:hover { filter: brightness(0.88); transform: scale(1.15); }   // interactive: click to remove
+    &:disabled { opacity: 0.4; cursor: default; }
+  }
+
+  .labelLink {
+    color: inherit;
+    text-decoration: none;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover { text-decoration: underline; color: var(--accent); }
+  }
+
+  .actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  .moveBtn, .editBtn {
+    border: none;
+    background: transparent;
+    color: rgba(96, 96, 96, 0.9);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    font-size: 13px;
+
+    &:hover:not(:disabled) { color: var(--accent); }
+    &:disabled { opacity: 0.3; cursor: default; }
+  }
+
+  .removing { opacity: 0.45; }
+
+  // ---- layout: list ---------------------------------------------------------
+  &.layoutList .cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 4px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+
+    .labelLink { flex: 1 1 auto; min-width: 0; }
+    &:hover .actions, &:focus-within .actions { opacity: 1; }
+    &:last-child { border-bottom: none; }
+  }
+
+  // ---- layout: grid ---------------------------------------------------------
+  &.layoutGrid .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  &.layoutGrid .cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 12px;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.6);
+    min-height: 64px;
+
+    .marker { position: absolute; top: 8px; right: 8px; }
+    .actions { position: absolute; bottom: 6px; right: 6px; }
+    .labelLink { white-space: normal; padding-right: 22px; font-weight: 600; }
+    &:hover .actions, &:focus-within .actions { opacity: 1; }
+  }
+
+  // ---- layout: compact ------------------------------------------------------
+  &.layoutCompact .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &.layoutCompact .cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 8px;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.55);
+
+    .marker { font-size: 13px; }
+    .labelLink { font-size: 13px; max-width: 180px; }
+    .actions { display: none; }
+    &:hover .actions, &:focus-within .actions { display: inline-flex; opacity: 1; }
+  }
+}
