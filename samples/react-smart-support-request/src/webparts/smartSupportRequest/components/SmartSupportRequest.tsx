@@ -167,7 +167,7 @@ export default class SmartSupportRequest extends React.Component<ISmartSupportRe
         </header>
         <div className={styles.notice}><strong>You are in a safe demo.</strong> No real tickets, email, or Teams messages are sent. Drafts and mock receipts live only in this page until you reload it. Use fictional details only.</div>
         <div className={styles.layout}>
-          <main className={styles.card}>
+          <div className={styles.card}>
             <div className={styles.steps} aria-label="Request progress">
               <span aria-current={stage === 'edit' ? 'step' : undefined}>1. Describe</span>
               <span aria-current={stage === 'review' ? 'step' : undefined}>2. Review</span>
@@ -212,7 +212,7 @@ export default class SmartSupportRequest extends React.Component<ISmartSupportRe
               {this._summary(receipt.draft)}
               <button type="button" className={styles.primary} onClick={this._reset}>Start a new request</button>
             </div>}
-          </main>
+          </div>
           <aside className={styles.sidebar}>
             <div className={styles.card}>
               <div className={styles.eyebrow}>YOUR DRAFT, YOUR CONTROL</div>

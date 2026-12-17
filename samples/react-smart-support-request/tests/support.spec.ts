@@ -113,6 +113,20 @@ test('registration failure is visible and manual sample workflow still works', a
   await expect(page.getByRole('heading', { name: 'Review your request' })).toBeVisible();
 });
 
+test('multiple web parts do not add main landmarks to the host page', async ({ page }) => {
+  await installTestHost(page);
+  await page.goto('/');
+  await page.evaluate(async () => {
+    const url = '/tests/fixtures/lifecycle.tsx';
+    const fixture: typeof import('./fixtures/lifecycle') = await import(url);
+    fixture.mount();
+  });
+  const webParts = page.getByRole('region', { name: 'Smart Support Request' });
+  await expect(webParts).toHaveCount(2);
+  await expect(webParts.locator('main')).toHaveCount(0);
+  await expect(page.getByRole('main')).toHaveCount(1);
+});
+
 test('small screens do not overflow and fields stay labelled', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

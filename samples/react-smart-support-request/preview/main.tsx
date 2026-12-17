@@ -5,5 +5,7 @@ import SmartSupportRequest from '../src/webparts/smartSupportRequest/components/
 const root = document.getElementById('root');
 if (!root) throw new Error('Preview root element was not found.');
 createRoot(root).render(
-  <SmartSupportRequest description="" isDarkTheme={false} instanceId="local-demo" />
+  <main>
+    <SmartSupportRequest description="" isDarkTheme={false} instanceId="local-demo" />
+  </main>
 );

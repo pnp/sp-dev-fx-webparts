@@ -2,7 +2,7 @@
 
 See the [sample README](../README.md) for compatibility, contribution details, and SharePoint and local-preview demos.
 
-A SharePoint Online SPFx web part with a mock IT support form and a browser WebMCP draft-filling tool. The ordinary form works without WebMCP, an extension, or an AI provider.
+A SharePoint Online SPFx web part demonstrating a browser WebMCP draft-filling tool within the SPFx host. The IT support form and receipt are mock-only: nothing is sent to or saved in a ticketing system. The ordinary form works without WebMCP, an extension, or an AI provider. See the [README](../README.md#summary) for the SPFx learning goals and why the host matters.
 
 Generated with **SPFx 1.24.1** (latest stable npm release verified November 10, 2026), React **18.3.1**, and the Heft toolchain. Supported Node versions are 22.14+ in the 22.x line, 24.x, or 26.x. The installed Node 22.18.0 is supported.
 
@@ -231,8 +231,11 @@ The contributor confirmed that the web part works on SharePoint and supplied the
    ```
 
 3. Enable local debugging on that page using the [SPFx modern-page debugging instructions](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/debug-modern-pages). Accept **Load debug scripts** only for your trusted local server and add **Smart Support Request** using the page toolbox.
-4. Repeat the Explorer test in Edge. Add two web part instances to verify distinct tool names. Remove one and confirm only its tool disappears.
-5. For deployment, upload the production `.sppkg` to your tenant or site app catalog and approve deployment. Add the web part to a modern page. The packaged solution includes its client-side assets.
+4. For deployment, run `npm run build`, upload the production `.sppkg` to your tenant or site app catalog, and approve deployment. Add the web part to a modern page without debug scripts. The packaged solution includes its client-side assets.
+5. On the deployed page, repeat the Explorer test in Edge. Confirm that the tool updates the visible draft and that review produces only a temporary mock receipt. Reload and verify the draft and receipt disappear.
+6. Edit the page, add a second instance, and verify that Explorer shows distinct tool names. Remove one instance and confirm only its tool disappears. Change the remaining instance's description in the property pane and check it appears in the web part. Check the web part against the page theme.
+
+The manifest declares `SharePointWebPart` only. Teams and SharePoint full-page hosting are not verified or declared.
 
 No authenticated SharePoint session or cloud AI provider credentials are included. The contributor-supplied SharePoint recording retains its original visible URL with permission; the primary PNG obscures its address-bar URL. Configuration files use example tenant URLs that must be replaced with your own. Interactive SharePoint checks require your tenant; Explorer can use the local Ollama setup documented above.
 

@@ -2,7 +2,9 @@
 
 ## Summary
 
-A mock IT support form with optional browser WebMCP draft filling, built with React and the SharePoint Framework. An agent can update visible form fields, but reviewing and creating an in-memory mock receipt remain separate page controls. Manual entry works without WebMCP, an extension, or an AI provider.
+Learn how to integrate experimental browser WebMCP tools into a SharePoint Framework (SPFx) web part on a modern SharePoint page. The support form is a **mock-only** example: an agent can fill visible draft fields, but the user reviews them and creates an in-memory mock receipt with page controls. No real request is sent or saved. Manual entry works without WebMCP, an extension, or an AI provider.
+
+The SPFx host matters because it manages each web part's identity, configuration, theme, and lifecycle on a shared page. This sample uses the SPFx instance ID to give each browser-registered tool a distinct name and disposes its React root and tool registration when that web part is removed. Its property pane configures the displayed description, and its theme callback adapts the web part to the page. WebMCP itself is a browser API, not an SPFx or SharePoint API; the standalone preview demonstrates the component but not the SPFx host.
 
 The contributor confirmed operation on SharePoint Online. This screenshot shows the deployed web part and WebMCP Explorer discovering its draft-filling tool; the address-bar URL is obscured.
 
@@ -22,7 +24,7 @@ The contributor confirmed operation on SharePoint Online. This screenshot shows 
 ![Local Workbench Unsupported](https://img.shields.io/badge/Local%20Workbench-Unsupported-red.svg)
 ![Hosted Workbench Not used](https://img.shields.io/badge/Hosted%20Workbench-Not%20used-lightgrey.svg)
 
-The standalone local preview and automated browser tests use the same React component, not a hosted SharePoint runtime. SharePoint operation is contributor-confirmed, not independently tenant-tested by the automated suite. Teams, full-page hosting, and remote containers have not been verified. This SPFx version is not compatible with SharePoint Server 2016 or 2019. Use a modern SharePoint page rather than the deprecated Online workbench.
+The standalone local preview and automated browser tests use the same React component, not a hosted SharePoint runtime. SharePoint operation is contributor-confirmed, not independently tenant-tested by the automated suite. The manifest declares only the SharePoint web part host; Teams and SharePoint full-page hosting have not been verified. Remote containers have not been verified. This SPFx version is not compatible with SharePoint Server 2016 or 2019. Use a modern SharePoint page rather than the deprecated Online workbench.
 
 WebMCP is experimental. The optional agent workflow requires an Edge build exposing the WebMCP testing API and WebMCP Explorer. Manual form operation does not require either.
 
@@ -80,6 +82,7 @@ The browser suite requires Microsoft Edge installed and enables its experimental
 
 This sample illustrates:
 
+* Hosting a browser tool in an SPFx web part, using the property pane, page theme, instance identity, and disposal lifecycle.
 * React form state with validation, a review summary, explicit confirmation, and an in-memory mock receipt.
 * Draft-only WebMCP tools registered through `document.modelContext`, with a legacy `navigator.modelContext` fallback.
 * Atomic runtime validation of structured tool arguments and partial updates that preserve omitted fields.
