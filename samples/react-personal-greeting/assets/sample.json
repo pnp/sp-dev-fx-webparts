@@ -31,6 +31,12 @@
       {
         "type": "image",
         "order": 100,
+        "url": "https://github.com/pnp/sp-dev-fx-webparts/raw/main/samples/react-personal-greeting/assets/react-personal-greeting-backgrounds.png",
+        "alt": "Personal Greeting with background colors"
+      },
+      {
+        "type": "image",
+        "order": 101,
         "url": "https://github.com/pnp/sp-dev-fx-webparts/raw/main/samples/react-personal-greeting/assets/react-personal-greeting.gif",
         "alt": "Personal Greeting"
       }

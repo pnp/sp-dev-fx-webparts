@@ -6,6 +6,8 @@ The web part pulls in the current user's name and displays it on the page. The g
 
 ![Personal Greeting web part in action](assets/react-personal-greeting.gif)
 
+![Personal Greeting web parts with a custom background color, and with a transparent background in a colored section](assets/react-personal-greeting-backgrounds.png)
+
 ## Compatibility
 
 | :warning: Important |
