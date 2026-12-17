@@ -1,6 +1,6 @@
 {
   "name": "react-personal-greeting",
-  "version": "1.1.0",
+  "version": "2.1.0",
   "private": true,
   "engines": {
     "node": ">=22.14.0 < 23.0.0"
@@ -16,6 +16,7 @@
   "dependencies": {
     "@fluentui/react": "^8.106.4",
     "@microsoft/sp-core-library": "1.23.2",
+    "@microsoft/sp-component-base": "1.23.2",
     "@microsoft/sp-lodash-subset": "1.23.2",
     "@microsoft/sp-office-ui-fabric-core": "1.23.2",
     "@microsoft/sp-property-pane": "1.23.2",
