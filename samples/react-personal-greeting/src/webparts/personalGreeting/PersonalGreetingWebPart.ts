@@ -3,13 +3,15 @@ import * as ReactDom from 'react-dom';
 import { Version } from '@microsoft/sp-core-library';
 import {
   IPropertyPaneConfiguration,
+  IPropertyPaneField,
   PropertyPaneTextField,
   PropertyPaneDropdown,
   IPropertyPaneDropdownOption,
   PropertyPaneFieldType
 } from '@microsoft/sp-property-pane';
 import { BaseClientSideWebPart, WebPartContext } from '@microsoft/sp-webpart-base';
-import { ColorPicker, IColor, Label } from '@fluentui/react';
+import { IReadonlyTheme } from '@microsoft/sp-component-base';
+import { ActionButton, ColorPicker, IColor, Label, Text } from '@fluentui/react';
 
 import PersonalGreeting from './components/PersonalGreeting';
 import { IPersonalGreetingProps } from './components/IPersonalGreetingProps';
@@ -20,6 +22,17 @@ export interface IPersonalGreetingWebPartProps {
   position: string;
   textColor: string;
   fontSize: number;
+  backgroundColor: string;
+  padding: number;
+}
+
+type ColorPropertyName = 'textColor' | 'backgroundColor';
+
+interface IColorFieldOptions {
+  label: string;
+  defaultLabel: string;
+  resetText: string;
+  pickerStartColor: string;
 }
 
 const fontSizeOptions: IPropertyPaneDropdownOption[] = [
@@ -69,7 +82,32 @@ const fontSizeOptions: IPropertyPaneDropdownOption[] = [
   },
 ];
 
+const paddingOptions: IPropertyPaneDropdownOption[] = [
+  { key: 0, text: 'None' },
+  { key: 8, text: 'Small (8px)' },
+  { key: 16, text: 'Medium (16px)' },
+  { key: 24, text: 'Large (24px)' },
+  { key: 32, text: 'Extra large (32px)' }
+];
+
+const colorFieldOptions: Record<ColorPropertyName, IColorFieldOptions> = {
+  textColor: {
+    label: 'Text Color',
+    defaultLabel: 'Section text color',
+    resetText: 'Use section text color',
+    pickerStartColor: '#000000'
+  },
+  backgroundColor: {
+    label: 'Background Color',
+    defaultLabel: 'Transparent',
+    resetText: 'Make transparent',
+    pickerStartColor: '#ffffff'
+  }
+};
+
 export default class PersonalGreetingWebPart extends BaseClientSideWebPart <IPersonalGreetingWebPartProps> {
+
+  private _themeVariant: IReadonlyTheme | undefined;
 
   public render(): void {
     const element: React.ReactElement<IPersonalGreetingProps> = React.createElement(
@@ -79,11 +117,20 @@ export default class PersonalGreetingWebPart extends BaseClientSideWebPart <IPer
         context: this.context,
         position: this.properties.position,
         textColor: this.properties.textColor,
-        fontSize: this.properties.fontSize
+        fontSize: this.properties.fontSize,
+        backgroundColor: this.properties.backgroundColor,
+        padding: this.properties.padding,
+        themeVariant: this._themeVariant
       }
     );
 
     ReactDom.render(element, this.domElement);
+  }
+
+  // SPFx calls this during initialization and whenever the section's theme changes,
+  // and re-renders the web part itself afterwards, so render() must not be called here.
+  protected onThemeChanged(currentTheme: IReadonlyTheme | undefined): void {
+    this._themeVariant = currentTheme;
   }
 
   protected onDispose(): void {
@@ -131,16 +178,18 @@ export default class PersonalGreetingWebPart extends BaseClientSideWebPart <IPer
                   options: fontSizeOptions,
                   selectedKey: 20
                 }),
-                {
-                  type: PropertyPaneFieldType.Custom,
-                  targetProperty: 'textColor',
-                  properties: {
-                    key: 'textColor',
-                    onRender: this._renderColorPicker,
-                    onDispose: this._disposeColorPicker,
-                    isInternal: false
-                  }
-                }
+                this._colorField('textColor')
+              ]
+            },
+            {
+              groupName: 'Appearance',
+              groupFields: [
+                this._colorField('backgroundColor'),
+                PropertyPaneDropdown('padding', {
+                  label: 'Padding',
+                  options: paddingOptions,
+                  selectedKey: this.properties.padding ?? 0
+                })
               ]
             }
           ]
@@ -149,28 +198,56 @@ export default class PersonalGreetingWebPart extends BaseClientSideWebPart <IPer
     };
   }
 
-  private _renderColorPicker = (
+  private _colorField(propertyName: ColorPropertyName): IPropertyPaneField<unknown> {
+    return {
+      type: PropertyPaneFieldType.Custom,
+      targetProperty: propertyName,
+      properties: {
+        key: propertyName,
+        onRender: (
+          domElement: HTMLElement,
+          _context?: unknown,
+          changeCallback?: (targetProperty?: string, newValue?: unknown) => void
+        ): void => this._renderColorField(propertyName, domElement, changeCallback),
+        onDispose: this._disposeColorField
+      }
+    };
+  }
+
+  private _renderColorField(
+    propertyName: ColorPropertyName,
     domElement: HTMLElement,
-    _context?: unknown,
-    changeCallback?: (targetProperty?: string, newValue?: unknown, isValidEntry?: boolean) => void
-  ): void => {
-    const colorPicker: React.ReactElement = React.createElement(
+    changeCallback?: (targetProperty?: string, newValue?: unknown) => void
+  ): void {
+    const options = colorFieldOptions[propertyName];
+    const value: string | undefined = this.properties[propertyName] || undefined;
+
+    const colorField: React.ReactElement = React.createElement(
       React.Fragment,
       undefined,
-      React.createElement(Label, undefined, 'Text Color'),
+      React.createElement(Label, undefined, options.label),
+      React.createElement(Text, { variant: 'small', block: true }, `Current: ${value ?? options.defaultLabel}`),
       React.createElement(ColorPicker, {
         alphaType: 'none',
-        color: this.properties.textColor || '#000000',
+        color: value ?? options.pickerStartColor,
         onChange: (_event: React.SyntheticEvent<HTMLElement>, color: IColor): void => {
-          changeCallback?.('textColor', `#${color.hex}`);
+          changeCallback?.(propertyName, `#${color.hex}`);
+        }
+      }),
+      React.createElement(ActionButton, {
+        iconProps: { iconName: 'Clear' },
+        disabled: value === undefined,
+        text: options.resetText,
+        onClick: (): void => {
+          changeCallback?.(propertyName, '');
         }
       })
     );
 
-    ReactDom.render(colorPicker, domElement);
+    ReactDom.render(colorField, domElement);
   }
 
-  private _disposeColorPicker = (domElement: HTMLElement): void => {
+  private _disposeColorField = (domElement: HTMLElement): void => {
     ReactDom.unmountComponentAtNode(domElement);
   }
 }

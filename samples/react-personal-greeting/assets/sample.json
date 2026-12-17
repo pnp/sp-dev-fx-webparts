@@ -3,13 +3,13 @@
     "name": "pnp-sp-dev-spfx-web-parts-react-personal-greeting",
     "source": "pnp",
     "title": "Personal Greeting Web Part",
-    "shortDescription": "The web part pulls in the current user's name and displays it on the page. The greeting text before the name is customizable through the property pane. Additionally the position of the greeting and color of the text can be adjusted through the property pane as well.",
+    "shortDescription": "The web part pulls in the current user's name and displays it on the page. The greeting text before the name is customizable through the property pane. Additionally the position of the greeting, the color of the text, the background color and the padding can be adjusted through the property pane. The web part follows the background and text colors of the section it is placed in, so it blends into colored sections.",
     "url": "https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/react-personal-greeting",
     "longDescription": [
-      "The web part pulls in the current user's name and displays it on the page. The greeting text before the name is customizable through the property pane. Additionally the position of the greeting and color of the text can be adjusted through the property pane as well."
+      "The web part pulls in the current user's name and displays it on the page. The greeting text before the name is customizable through the property pane. Additionally the position of the greeting, the color of the text, the background color and the padding can be adjusted through the property pane. The web part follows the background and text colors of the section it is placed in, so it blends into colored sections."
     ],
     "creationDateTime": "2020-10-18",
-    "updateDateTime": "2026-09-13",
+    "updateDateTime": "2026-12-16",
     "products": [
       "SharePoint"
     ],
@@ -31,6 +31,12 @@
       {
         "type": "image",
         "order": 100,
+        "url": "https://github.com/pnp/sp-dev-fx-webparts/raw/main/samples/react-personal-greeting/assets/react-personal-greeting-backgrounds.png",
+        "alt": "Personal Greeting with background colors"
+      },
+      {
+        "type": "image",
+        "order": 101,
         "url": "https://github.com/pnp/sp-dev-fx-webparts/raw/main/samples/react-personal-greeting/assets/react-personal-greeting.gif",
         "alt": "Personal Greeting"
       }
