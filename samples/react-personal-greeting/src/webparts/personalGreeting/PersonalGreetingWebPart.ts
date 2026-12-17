@@ -127,9 +127,10 @@ export default class PersonalGreetingWebPart extends BaseClientSideWebPart <IPer
     ReactDom.render(element, this.domElement);
   }
 
+  // SPFx calls this during initialization and whenever the section's theme changes,
+  // and re-renders the web part itself afterwards, so render() must not be called here.
   protected onThemeChanged(currentTheme: IReadonlyTheme | undefined): void {
     this._themeVariant = currentTheme;
-    this.render();
   }
 
   protected onDispose(): void {
