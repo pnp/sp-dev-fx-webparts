@@ -1,0 +1,55 @@
+[
+  {
+    "name": "pnp-sp-dev-spfx-web-parts-react-my-shared-content",
+    "source": "pnp",
+    "title": "My Shared Content (CopilotGovernance)",
+    "shortDescription": "Self-service oversharing cleanup. Shows which items across your OneDrive and the SharePoint sites you work in are shared too broadly, in plain language, and lets you tighten each one in a click, before Copilot surfaces it. Runs as you, no admin consent.",
+    "url": "https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/react-my-shared-content",
+    "longDescription": [
+      "My Shared Content is the end-user tier of the CopilotGovernance toolkit. It shows the signed-in user which items are shared broadly across their OneDrive and the SharePoint sites they work in (the host site plus sites they follow) - with anyone through an anonymous link, with everyone in the company, or with external people - and resolves each into a plain-language 'who can reach this' line, grouped by location (OneDrive and SharePoint). Each item carries a one-tap Stop sharing action that removes the permission through Microsoft Graph. It runs as the signed-in user with delegated permissions (Files.Read.All, Sites.Read.All, and Files.ReadWrite.All for the Stop sharing action), so no tenant admin rights are needed. It is the self-service companion to the CopilotGovernance PowerShell module, which produces the admin, tenant-wide Copilot readiness report."
+    ],
+    "creationDateTime": "2026-12-20",
+    "updateDateTime": "2026-12-20",
+    "products": [
+      "SharePoint",
+      "Microsoft 365 Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.21.1"
+      }
+    ],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/sp-dev-fx-webparts/raw/main/samples/react-my-shared-content/assets/screenshot.png",
+        "alt": "My Shared Content web part showing broadly-shared items with one-tap Stop sharing"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "gvijaikumar9",
+        "name": "Vijay Kumar Gilakattula",
+        "pictureUrl": "https://github.com/gvijaikumar9.png"
+      }
+    ],
+    "references": [
+      {
+        "name": "Build your first SharePoint client-side web part",
+        "description": "Client-side web parts are client-side components that run in the context of a SharePoint page.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/get-started/build-a-hello-world-web-part"
+      },
+      {
+        "name": "Use the MSGraphClientV3 to connect to Microsoft Graph",
+        "description": "Calling Microsoft Graph from a SharePoint Framework web part with delegated permissions.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/use-msgraph"
+      }
+    ]
+  }
+]
