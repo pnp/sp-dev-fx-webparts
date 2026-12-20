@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "react-my-shared-content",
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "MySharedContent",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.23.2",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "react-my-shared-content",
+    "libraryId": "62e661b7-2093-4706-b5fa-6a873a928d2c",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionShortDescription": "A self-service CopilotGovernance web part that shows a user their own over-shared content and lets them tighten it.",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false
+  }
+}
