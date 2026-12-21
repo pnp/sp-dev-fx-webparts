@@ -82,7 +82,7 @@ export class LanguageService {
     }
     
     // Default to browser language
-    let browserLanguage = navigator.language || 'en-US';
+    const browserLanguage = navigator.language || 'en-US';
     
     // Check if browser language is available
     const browserLanguageExists = this.availableLanguages.some(lang => lang.code === browserLanguage);

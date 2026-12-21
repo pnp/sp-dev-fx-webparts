@@ -1,10 +1,10 @@
 import * as React from 'react';
 import styles from './CTab.module.scss';
 import { ICTabProps } from './ICTabProps';
+import { ITabItem } from '../ITabAccordionWebPartProps';
 import { DisplayMode } from '@microsoft/sp-core-library';
 import { Editor } from '@tinymce/tinymce-react';
 import {
-  Text,
   Stack,
   IStackTokens,
   ActionButton,
@@ -23,6 +23,7 @@ import { getTheme } from '@fluentui/react/lib/Styling';
 import { WebPartTitle } from '@pnp/spfx-controls-react/lib/WebPartTitle';
 import { ThemeProvider } from '@fluentui/react';
 import { Placeholder } from '@pnp/spfx-controls-react/lib/Placeholder';
+import { User } from '@microsoft/microsoft-graph-types';
 
 interface ICTabState {
   selectedKey: string;
@@ -30,10 +31,19 @@ interface ICTabState {
   showNotification: boolean;
   notificationMessage: string;
   notificationType: MessageBarType;
-  currentUser?: any;
+  currentUser?: User;
   isImporting: boolean;
   showExportDialog: boolean;
   isLoading: boolean;
+}
+
+interface ICustomStyles {
+  tablinksStyle: React.CSSProperties;
+  tablinkStyle: React.CSSProperties;
+  tablinkActiveStyle: React.CSSProperties;
+  activeIndicatorStyle: React.CSSProperties;
+  contentStyle: React.CSSProperties;
+  webpartTitleStyle: React.CSSProperties;
 }
 
 const stackTokens: IStackTokens = {
@@ -112,8 +122,8 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
     }
   };
 
-  public handleEditorChange = (content: string, editor: any) => {
-    const id = editor.id.split("-editor-")[1];
+  public handleEditorChange = (content: string, editor: { id: string }): void => {
+    const id = parseInt(editor.id.split("-editor-")[1], 10);
     this.props.tabs[id].Content = content;
   }
 
@@ -128,7 +138,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
   }
 
   // Generate custom styles based on props
-  private getCustomStyles() {
+  private getCustomStyles(): ICustomStyles {
     const theme = this.props.themeVariant || getTheme();
     const {
       // Color properties
@@ -166,7 +176,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
       fontSize: `${headerFontSize}px`,
       fontFamily: headerFontFamily,
       fontWeight: headerFontWeight,
-      textTransform: headerTextTransform as any // TypeScript needs help here
+      textTransform: headerTextTransform as React.CSSProperties['textTransform']
     };
 
     const tablinkActiveStyle = {
@@ -175,7 +185,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
       fontSize: `${headerFontSize}px`,
       fontFamily: headerFontFamily,
       fontWeight: headerFontWeight === 'normal' ? 'bold' : headerFontWeight, // Make active tabs bold by default
-      textTransform: headerTextTransform as any
+      textTransform: headerTextTransform as React.CSSProperties['textTransform']
     };
 
     const activeIndicatorStyle = {
@@ -191,7 +201,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
     const webpartTitleStyle = {
       fontFamily: headerFontFamily,
       fontWeight: headerFontWeight === 'normal' ? '600' : headerFontWeight, // Make title bolder
-      textTransform: headerTextTransform as any,
+      textTransform: headerTextTransform as React.CSSProperties['textTransform'],
       color: headerTextColor || theme.palette.neutralPrimary
     };
 
@@ -288,7 +298,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
     }, 3000);
   };
 
-  private updateTabs = (tabs: any[]): void => {
+  private updateTabs = (tabs: ITabItem[]): void => {
     // Dispatch event to update web part property
     const updateEvent = new CustomEvent('setWebPartProperty', {
       detail: { propName: 'tabs', propValue: tabs },
@@ -541,7 +551,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
 
             <div className={styles.tabs}>
               <div className={styles.tablinks} style={customStyles.tablinksStyle}>
-                {tabs.map((tab: any, index: number) => (
+                {tabs.map((tab, index: number) => (
                   <div key={index} style={{ position: 'relative' }}>
                     <button
                       className={selectedKey === index.toString() ? styles.tablinkactive : styles.tablink}
@@ -569,7 +579,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
                 ))}
               </div>
 
-              {tabs.map((tab: any, index: number) => (
+              {tabs.map((tab, index: number) => (
                 <div
                   key={index}
                   className={styles.content}
@@ -690,7 +700,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
 
             <div className={styles.tabs}>
               <div className={styles.tablinks} style={customStyles.tablinksStyle}>
-                {tabs.map((tab: any, index: number) => (
+                {tabs.map((tab, index: number) => (
                   <div key={index} style={{ position: 'relative' }}>
                     <button
                       className={selectedKey === index.toString() ? styles.tablinkactive : styles.tablink}
@@ -713,7 +723,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
                 ))}
               </div>
 
-              {tabs.map((tab: any, index: number) => (
+              {tabs.map((tab, index: number) => (
                 <div
                   key={index}
                   className={styles.content}
