@@ -10,6 +10,7 @@ export interface IBookmarkListProps {
   onAssignGroup: (bookmark: IBookmark, group: IBookmarkGroup) => Promise<void>;
   onOrganizeWithCopilot: () => Promise<void>;
   hasCopilotSuggestions: boolean;
+  copilotStatusLabel?: string;
   onCopilotApprove: () => Promise<void>;
   onCopilotDecline: () => Promise<void>;
   onCopilotRetry: () => Promise<void>;

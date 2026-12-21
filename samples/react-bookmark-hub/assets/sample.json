@@ -10,7 +10,7 @@
       "A SharePoint Framework (SPFx) web part that allows users to manage and organize their bookmarks within SharePoint. Built with React, PnPjs and Fluent UI."
     ],
     "creationDateTime": "2026-03-13",
-    "updateDateTime": "2026-03-13",
+    "updateDateTime": "2026-12-21",
     "products": [
       "SharePoint"
     ],
@@ -25,7 +25,7 @@
       },
       {
         "key": "SPFX-VERSION",
-        "value": "1.22.1"
+        "value": "1.24.2"
       }
     ],
     "thumbnails": [
