@@ -17,7 +17,7 @@
     "@microsoft/microsoft-graph-client": "^3.0.7",
     "axios": "^1.18.0",
     "isomorphic-fetch": "^3.0.0",
-    "mammoth": "^1.11.0",
+    "mammoth": "^1.12.3",
     "node-fetch": "^2.7.0",
     "nodemailer": "^10.1.4",
     "pdf-lib": "^1.17.1",
