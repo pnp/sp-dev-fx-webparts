@@ -15,12 +15,22 @@ import {
 } from '@fluentui/react';
 import { getTheme } from '@fluentui/react/lib/Styling';
 import { WebPartTitle } from '@pnp/spfx-controls-react/lib/WebPartTitle';
-import { ThemeProvider } from '@fluentui/react-theme-provider';
+import { ThemeProvider } from '@fluentui/react';
 import { Placeholder } from '@pnp/spfx-controls-react/lib/Placeholder';
 
 interface ICAccordionState {
   expandedItems: string[];
   showTinyMCEInitMsg: boolean;
+}
+
+interface ICustomStyles {
+  accordionTitleStyle: React.CSSProperties;
+  accordionTitleActiveStyle: React.CSSProperties;
+  accordionIconStyle: React.CSSProperties;
+  accordionIconActiveStyle: React.CSSProperties;
+  accordionIconActiveTextStyle: React.CSSProperties;
+  contentStyle: React.CSSProperties;
+  webpartTitleStyle: React.CSSProperties;
 }
 
 // Stack tokens for spacing
@@ -77,13 +87,13 @@ export default class CAccordion extends React.Component<ICAccordionProps, ICAcco
     }
   };
 
-  public handleEditorChange = (content: string, editor: any) => {
-    const id = editor.id.split("-editor-")[1];
+  public handleEditorChange = (content: string, editor: { id: string }): void => {
+    const id = parseInt(editor.id.split("-editor-")[1], 10);
     this.props.tabs[id].Content = content;
   }
 
   // Generate custom styles based on props
-  private getCustomStyles() {
+  private getCustomStyles(): ICustomStyles {
     const theme = this.props.themeVariant || getTheme();
     const {
       // Color properties
@@ -117,7 +127,7 @@ export default class CAccordion extends React.Component<ICAccordionProps, ICAcco
       fontSize: `${headerFontSize}px`,
       fontFamily: headerFontFamily,
       fontWeight: headerFontWeight,
-      textTransform: headerTextTransform as any
+      textTransform: headerTextTransform as React.CSSProperties['textTransform']
     };
 
     const accordionTitleActiveStyle = {
@@ -126,7 +136,7 @@ export default class CAccordion extends React.Component<ICAccordionProps, ICAcco
       fontWeight: headerFontWeight === 'normal' ? 'bold' : headerFontWeight, // Make active accordion items bold by default
       fontSize: `${headerFontSize}px`,
       fontFamily: headerFontFamily,
-      textTransform: headerTextTransform as any
+      textTransform: headerTextTransform as React.CSSProperties['textTransform']
     };
 
     const accordionIconStyle = {
@@ -151,7 +161,7 @@ export default class CAccordion extends React.Component<ICAccordionProps, ICAcco
     const webpartTitleStyle = {
       fontFamily: headerFontFamily,
       fontWeight: headerFontWeight === 'normal' ? '600' : headerFontWeight, // Make title bolder
-      textTransform: headerTextTransform as any,
+      textTransform: headerTextTransform as React.CSSProperties['textTransform'],
       color: headerTextColor || theme.palette.neutralPrimary
     };
 
@@ -166,7 +176,7 @@ export default class CAccordion extends React.Component<ICAccordionProps, ICAcco
     };
   }
 
-  private toggleAccordion = (index: string) => {
+  private toggleAccordion = (index: string): void => {
     let expandedItems = [...this.state.expandedItems];
 
     if (expandedItems.includes(index)) {
@@ -254,7 +264,7 @@ export default class CAccordion extends React.Component<ICAccordionProps, ICAcco
             )}
 
             <div className={styles.accordion}>
-              {tabs.map((tab: any, index: number) => {
+              {tabs.map((tab, index: number) => {
                 const indexStr = index.toString();
                 const isExpanded = expandedItems.includes(indexStr);
 
@@ -283,7 +293,7 @@ export default class CAccordion extends React.Component<ICAccordionProps, ICAcco
                           className="ms-Icon ms-Icon--ChevronDown"
                           aria-hidden="true"
                           style={isExpanded ? customStyles.accordionIconActiveTextStyle : {}}
-                        ></i>
+                        />
                       </span>
                     </button>
 
@@ -363,7 +373,7 @@ export default class CAccordion extends React.Component<ICAccordionProps, ICAcco
             )}
 
             <div className={styles.accordion}>
-              {tabs.map((tab: any, index: number) => {
+              {tabs.map((tab, index: number) => {
                 const indexStr = index.toString();
                 const isExpanded = expandedItems.includes(indexStr);
 
@@ -387,7 +397,7 @@ export default class CAccordion extends React.Component<ICAccordionProps, ICAcco
                           className="ms-Icon ms-Icon--ChevronDown"
                           aria-hidden="true"
                           style={isExpanded ? customStyles.accordionIconActiveTextStyle : {}}
-                        ></i>
+                        />
                       </span>
                     </button>
 

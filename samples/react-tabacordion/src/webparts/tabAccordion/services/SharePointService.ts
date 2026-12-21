@@ -5,7 +5,7 @@ export interface ISharePointListItem {
   Id: string;
   Title: string;
   Content: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export class SharePointService {
@@ -69,7 +69,7 @@ export class SharePointService {
       const data = await response.json();
       
       // Map the response to our expected format
-      return data.value.map((item: any) => ({
+      return data.value.map((item: Record<string, unknown>) => ({
         Id: item.Id,
         Title: item[titleColumn] || item.Title,
         Content: item[contentColumn] || '',
