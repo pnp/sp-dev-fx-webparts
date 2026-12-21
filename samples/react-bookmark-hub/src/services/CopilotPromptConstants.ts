@@ -2,7 +2,7 @@ export const COPILOT_ORGANIZE_SYSTEM_PREAMBLE = `You are an intelligent bookmark
 
 export const COPILOT_ORGANIZE_TASK = `
 ## Your Task
-Analyze all bookmarks below and organise them into a well-structured set of groups.
+Analyze the unassigned bookmarks below and assign each to a well-structured existing or new group.
 
 ### Creating new groups
 - **You are EXPECTED to create new groups.** If you see bookmarks that share a clear theme, topic, or purpose that is not already covered by an existing group, create a specific, descriptive group for them.
@@ -55,7 +55,7 @@ ${COPILOT_ORGANIZE_TASK}
 ## Existing Groups (JSON)
 ${groupsJson}
 
-## All Bookmarks to Organize (JSON — ${bookmarkCount} total)
+## Unassigned Bookmarks to Organize (JSON — ${bookmarkCount} total)
 ${bookmarksJson}
 ${COPILOT_ORGANIZE_RESPONSE_FORMAT}
    - "assignments" must contain ALL ${bookmarkCount} bookmark ids.

@@ -70,8 +70,8 @@ What if we could correlate all those 'saved for later' followed sites, favorite 
 
 This sample is optimally compatible with the following environment configuration:
 
-![SPFx 1.22.1](https://img.shields.io/badge/SPFx-1.22.0-green.svg)
-![Node.js v22](https://img.shields.io/badge/Node.js-v22-green.svg)
+![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2-green.svg)
+![Node.js v22 | v24](https://img.shields.io/badge/Node.js-v22%20%7C%20v24-green.svg)
 ![Toolchain: Heft](https://img.shields.io/badge/Toolchain-Heft-green.svg)
 ![Compatible with SharePoint Online](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
 ![Does not work with SharePoint 2019](https://img.shields.io/badge/SharePoint%20Server%202019-Incompatible-red.svg "SharePoint Server 2019 requires SPFx 1.4.1 or lower")
@@ -98,6 +98,7 @@ This sample is optimally compatible with the following environment configuration
 |Version|Date|Comments|
 |-------|----|--------|
 |1.0|March 14, 2026|Initial release|
+|1.1|December 21, 2026|Upgraded to SPFx 1.24.2|
 
 ## Prerequisites
 

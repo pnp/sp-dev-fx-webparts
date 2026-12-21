@@ -14,6 +14,21 @@ import SavedBookmarkGroups from './savedBookmarkGroups/SavedBookmarkGroups';
 import { CopilotChatService } from '../../../services/CopilotChatService';
 import { organizeBookmarksWithCopilot, mergeCopilotSuggestions } from '../../../services/CopilotOrganizeService';
 
+function getUnassignedBookmarks(bookmarks: IBookmark[], appData: IAppData): IBookmark[] {
+  const savedBookmarks = appData.bookmarks ?? [];
+  const savedBookmarksById = new Map(savedBookmarks.map(bookmark => [bookmark.id, bookmark]));
+  const backendBookmarkIds = new Set(bookmarks.map(bookmark => bookmark.id));
+
+  const unassignedBookmarks = bookmarks.filter(bookmark =>
+    !savedBookmarksById.get(bookmark.id)?.groups?.length
+  );
+  const unassignedCustomBookmarks = savedBookmarks.filter(bookmark =>
+    !backendBookmarkIds.has(bookmark.id) && !bookmark.groups?.length
+  );
+
+  return [...unassignedBookmarks, ...unassignedCustomBookmarks];
+}
+
 export default class BookmarkHub extends React.Component<IBookmarkHubProps, IBookmarkHubState> {
 
   constructor(props: IBookmarkHubProps | Readonly<IBookmarkHubProps>) {
@@ -148,8 +163,7 @@ export default class BookmarkHub extends React.Component<IBookmarkHubProps, IBoo
   private _onSummarizeWithCopilot = async (): Promise<void> => {
     const { appData, bookmarks } = this.state;
     const onProgress = (status: string): void => this.setState({ copilotStatus: status });
-    const backendIds = new Set(bookmarks.map(b => b.id));
-    const bookmarksToOrganize = [...bookmarks, ...appData.bookmarks.filter(b => !backendIds.has(b.id))];
+    const bookmarksToOrganize = getUnassignedBookmarks(bookmarks, appData);
     try {
       const result = await organizeBookmarksWithCopilot(bookmarksToOrganize, appData, onProgress);
       if (result.success && result.organizedAppData) {
@@ -200,8 +214,7 @@ export default class BookmarkHub extends React.Component<IBookmarkHubProps, IBoo
     };
     this.setState({ appData: cleanedAppData, hasCopilotSuggestions: false });
     const onProgress = (status: string): void => this.setState({ copilotStatus: status });
-    const backendIds = new Set(bookmarks.map(b => b.id));
-    const bookmarksToOrganize = [...bookmarks, ...cleanedAppData.bookmarks.filter(b => !backendIds.has(b.id))];
+    const bookmarksToOrganize = getUnassignedBookmarks(bookmarks, cleanedAppData);
     try {
       // Re-run with the cleaned state
       const result = await organizeBookmarksWithCopilot(bookmarksToOrganize, cleanedAppData, onProgress);
