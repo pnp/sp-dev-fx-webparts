@@ -141,6 +141,7 @@ You may even install the web part to any site on your tenant using the [install 
 
 This Web Part illustrates the following concepts on top of the SharePoint Framework:
 
+* Followed sites are checked individually through Microsoft Graph to exclude stale entries returning HTTP 404 or 410. Other verification failures are logged and the bookmarks are retained. Previously saved missing sites remain visible with the removed-from-backend warning.
 * Using Microsoft Copilot Chat API in order to add AI capabilities to your web part. Works only with active copilot license.
 * Using [PnPjs](https://pnp.github.io/pnpjs/) which is a collection of fluent libraries for consuming SharePoint, Graph, and Office 365 REST APIs in a type-safe way. The web part demonstrates how to use PnPjs to interact with Ms Graph API.
 * Using [Fluent UI React](https://developer.microsoft.com/en-us/fluentui) to build UI compatible with Microsoft 365 design guidelines and SharePoint Online look and feel.

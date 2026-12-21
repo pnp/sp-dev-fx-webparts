@@ -147,11 +147,17 @@ export default class BookmarkHub extends React.Component<IBookmarkHubProps, IBoo
 
   private _onSummarizeWithCopilot = async (): Promise<void> => {
     const { appData, bookmarks } = this.state;
-    const result = await organizeBookmarksWithCopilot(bookmarks, appData);
-    if (result.success && result.organizedAppData) {
-      const mergedAppData = mergeCopilotSuggestions(appData, result.organizedAppData);
-      // Don't persist yet — wait for user to Approve
-      this.setState({ appData: mergedAppData, hasCopilotSuggestions: true });
+    const onProgress = (status: string): void => this.setState({ copilotStatus: status });
+    const backendIds = new Set(bookmarks.map(b => b.id));
+    const bookmarksToOrganize = [...bookmarks, ...appData.bookmarks.filter(b => !backendIds.has(b.id))];
+    try {
+      const result = await organizeBookmarksWithCopilot(bookmarksToOrganize, appData, onProgress);
+      if (result.success && result.organizedAppData) {
+        const mergedAppData = mergeCopilotSuggestions(appData, result.organizedAppData);
+        this.setState({ preSuggestionAppData: appData, appData: mergedAppData, hasCopilotSuggestions: true });
+      }
+    } finally {
+      this.setState({ copilotStatus: undefined });
     }
   };
 
@@ -162,7 +168,7 @@ export default class BookmarkHub extends React.Component<IBookmarkHubProps, IBoo
       bookmarks: appData.bookmarks.map(bm => ({ ...bm, suggestion: false })),
       groups: appData.groups.map(g => ({ ...g, suggestion: false })),
     };
-    this.setState({ appData: approvedAppData, hasCopilotSuggestions: false });
+    this.setState({ appData: approvedAppData, hasCopilotSuggestions: false, preSuggestionAppData: undefined });
     try {
       await this.props.bookmarkHubService.saveAppData(approvedAppData);
     } catch (error) {
@@ -171,13 +177,13 @@ export default class BookmarkHub extends React.Component<IBookmarkHubProps, IBoo
   };
 
   private _onCopilotDecline = async (): Promise<void> => {
-    const { appData } = this.state;
-    const cleanedAppData: IAppData = {
+    const { appData, preSuggestionAppData } = this.state;
+    const cleanedAppData: IAppData = preSuggestionAppData ?? {
       ...appData,
       bookmarks: appData.bookmarks.filter(bm => !bm.suggestion),
       groups: appData.groups.filter(g => !g.suggestion),
     };
-    this.setState({ appData: cleanedAppData, hasCopilotSuggestions: false });
+    this.setState({ appData: cleanedAppData, hasCopilotSuggestions: false, preSuggestionAppData: undefined });
     try {
       await this.props.bookmarkHubService.saveAppData(cleanedAppData);
     } catch (error) {
@@ -186,19 +192,25 @@ export default class BookmarkHub extends React.Component<IBookmarkHubProps, IBoo
   };
 
   private _onCopilotRetry = async (): Promise<void> => {
-    const { appData, bookmarks } = this.state;
-    // Clean up previous suggestions first (in memory, don't persist yet)
-    const cleanedAppData: IAppData = {
+    const { appData, preSuggestionAppData, bookmarks } = this.state;
+    const cleanedAppData: IAppData = preSuggestionAppData ?? {
       ...appData,
       bookmarks: appData.bookmarks.filter(bm => !bm.suggestion),
       groups: appData.groups.filter(g => !g.suggestion),
     };
     this.setState({ appData: cleanedAppData, hasCopilotSuggestions: false });
-    // Re-run with the cleaned state
-    const result = await organizeBookmarksWithCopilot(bookmarks, cleanedAppData);
-    if (result.success && result.organizedAppData) {
-      const mergedAppData = mergeCopilotSuggestions(cleanedAppData, result.organizedAppData);
-      this.setState({ appData: mergedAppData, hasCopilotSuggestions: true });
+    const onProgress = (status: string): void => this.setState({ copilotStatus: status });
+    const backendIds = new Set(bookmarks.map(b => b.id));
+    const bookmarksToOrganize = [...bookmarks, ...cleanedAppData.bookmarks.filter(b => !backendIds.has(b.id))];
+    try {
+      // Re-run with the cleaned state
+      const result = await organizeBookmarksWithCopilot(bookmarksToOrganize, cleanedAppData, onProgress);
+      if (result.success && result.organizedAppData) {
+        const mergedAppData = mergeCopilotSuggestions(cleanedAppData, result.organizedAppData);
+        this.setState({ preSuggestionAppData: cleanedAppData, appData: mergedAppData, hasCopilotSuggestions: true });
+      }
+    } finally {
+      this.setState({ copilotStatus: undefined });
     }
   };
 
@@ -218,7 +230,7 @@ export default class BookmarkHub extends React.Component<IBookmarkHubProps, IBoo
                 Bookmark Hub
               </Text>
               <Text variant="medium" block style={{ color: '#605e5c' }}>
-                Unified view across Microsoft 365
+                One place for all your flagged emails, favorite files, followed sites & custom bookmarks - organized with groups, labels, and M365 Copilot.
               </Text>
             </div>
 
@@ -309,6 +321,7 @@ export default class BookmarkHub extends React.Component<IBookmarkHubProps, IBoo
               onAssignGroup={this._onAssignGroup}
               onOrganizeWithCopilot={this._onSummarizeWithCopilot}
               hasCopilotSuggestions={this.state.hasCopilotSuggestions}
+              copilotStatusLabel={this.state.copilotStatus}
               onCopilotApprove={this._onCopilotApprove}
               onCopilotDecline={this._onCopilotDecline}
               onCopilotRetry={this._onCopilotRetry}

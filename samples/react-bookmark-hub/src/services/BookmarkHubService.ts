@@ -14,9 +14,9 @@ export class BookmarkHubService implements IBookmarkHubService {
     public async getAllBookmarks(): Promise<IBookmark[]> {
         try {
             const [sites, emails, files] = await Promise.all([
-                this._getFollowedSites(),
-                this._getFlaggedEmails(),
-                this._getFollowedFiles()
+                this._getFollowedSites(), // GET /me/followedSites
+                this._getFlaggedEmails(), // GET /me/messages?$filter=flag
+                this._getFollowedFiles() // GET /me/drive/following
             ]);
 
             const bookmarks: IBookmark[] = [
@@ -111,7 +111,24 @@ export class BookmarkHubService implements IBookmarkHubService {
             const graph = getGraph();
             const response = await graph.me.followedSites
                 .select('id', 'webUrl', 'displayName', 'description', 'lastModifiedDateTime')();
-            return response as IFollowedSite[];
+            const existingSites: IFollowedSite[] = [];
+
+            for (const site of response as IFollowedSite[]) {
+                try {
+                    await graph.sites.getById(site.id).select('id')();
+                    existingSites.push(site);
+                } catch (error) {
+                    if (error && typeof error === 'object' && 'status' in error &&
+                        (error.status === 404 || error.status === 410)) {
+                        console.info('Skipping missing followed site:', site.id);
+                    } else {
+                        console.warn('Could not verify followed site; keeping bookmark:', site.id, error);
+                        existingSites.push(site);
+                    }
+                }
+            }
+
+            return existingSites;
         } catch (error) {
             console.error('Error getting followed sites:', error);
             return [];

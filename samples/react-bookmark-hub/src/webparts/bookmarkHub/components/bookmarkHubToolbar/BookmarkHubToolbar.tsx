@@ -38,15 +38,15 @@ export default class BookmarkHubToolbar extends React.Component<IBookmarkHubTool
 
     return (
       <>
-        <Stack horizontal tokens={toolbarTokens} horizontalAlign="space-between" verticalAlign="center" styles={{ root: { marginBottom: 16 } }}>
+        <Stack horizontal wrap tokens={toolbarTokens} horizontalAlign="space-between" verticalAlign="center" styles={{ root: { marginBottom: 16 } }}>
           <SearchBox
             placeholder="Search bookmarks..."
             ariaLabel="Search bookmarks"
             onChange={onSearchChange}
             value={searchQuery}
-            styles={{ root: { width: 300 } }}
+            styles={{ root: { width: '100%', minWidth: 180, maxWidth: 300, flexGrow: 1 } }}
           />
-          <Stack horizontal tokens={toolbarTokens}>
+          <Stack horizontal wrap tokens={toolbarTokens}>
             <DefaultButton
               iconProps={{ iconName: 'Add' }}
               text="Add Bookmark"
