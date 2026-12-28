@@ -133,7 +133,7 @@ Pull requests to `main` run two read-only checks on Ubuntu with Node.js 24. They
 
 A separate **PR automation feedback** workflow recomputes the results using default-branch code and posts or updates a single comment and the success/warning labels, including on fork PRs. It never executes contributed code or trusts validation results uploaded by a PR. PR-label events pass only event data to this trusted workflow; configured label actions are checked against the current PR head and labels. Issue-label actions continue to run directly.
 
-To run the regression tests or check all existing sample manifests locally, use Node.js 24 and:
+To run the regression tests or check all existing sample manifests locally, use Node.js 24 and the commands below. The regression tests also require `bash` and `jq` to execute the publication workflow's reporting steps against clean and invalid fixtures; both tools are available on GitHub's Ubuntu runners.
 
 ```shell
 npm --prefix .github/scripts ci --ignore-scripts
