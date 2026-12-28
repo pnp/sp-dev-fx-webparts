@@ -1,0 +1,52 @@
+{
+  "name": "@spfx-permission-audit/audit-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SPFx Permission Audit application UI shared by the web part and the Copilot component.",
+  "main": "lib-commonjs/index.js",
+  "module": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib",
+    "lib-commonjs",
+    "loc"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.json && tsc -p tsconfig.commonjs.json",
+    "clean": "node -e \"for (const dir of ['lib', 'lib-commonjs']) require('fs').rmSync(dir, { recursive: true, force: true })\""
+  },
+  "peerDependencies": {
+    "@emotion/css": "^11.13.5",
+    "@fluentui/react-components": "^9.70.0",
+    "@fluentui/react-icons": "^2.0.314",
+    "@microsoft/sp-core-library": "^1.24.2",
+    "@spfx-permission-audit/audit-core": "*",
+    "@spfx-permission-audit/audit-services": "*",
+    "@spteck/spfx-react-controls": "^1.0.2",
+    "jotai": "^2.13.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-error-boundary": "^6.0.0",
+    "tslib": "^2.3.1"
+  },
+  "devDependencies": {
+    "@emotion/css": "11.13.5",
+    "@fluentui/react-components": "9.75.2",
+    "@fluentui/react-icons": "2.0.314",
+    "@microsoft/sp-core-library": "1.24.2",
+    "@spfx-permission-audit/audit-core": "file:../audit-core",
+    "@spfx-permission-audit/audit-services": "file:../audit-services",
+    "@spteck/spfx-react-controls": "1.0.2",
+    "@types/react": "18.2.79",
+    "@types/react-dom": "18.2.25",
+    "jotai": "2.20.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-error-boundary": "6.1.6",
+    "tslib": "2.3.1",
+    "typescript": "~5.8.0"
+  },
+  "overrides": {
+    "@types/react": "18.2.79"
+  }
+}

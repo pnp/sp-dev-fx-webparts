@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "spfx-permission-audit-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/spfxPermissionAudit/SpfxPermissionAuditWebPart.js",
+          "manifest": "./src/webparts/spfxPermissionAudit/SpfxPermissionAuditWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "SpfxPermissionAuditWebPartStrings": "lib/webparts/spfxPermissionAudit/loc/{locale}.js",
+    "AuditUiStrings": "node_modules/@spfx-permission-audit/audit-ui/loc/{locale}.js"
+  }
+}

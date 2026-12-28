@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "kn-m365-spfx-permission-audit-client-side-solution",
+    "id": "3960ed52-5629-4ea2-bcd9-87e0691ebcc1",
+    "version": "1.1.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "webApiPermissionRequests": [
+      { "resource": "Microsoft Graph", "scope": "Directory.Read.All" },
+      { "resource": "Azure Resource Manager", "scope": "user_impersonation" }
+    ],
+    "developer": {
+      "name": "Kuehne+Nagel M365",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Read-only audit of SPFx API permissions granted to SharePoint Online Web Client Extensibility."
+      },
+      "longDescription": {
+        "default": "Lists delegated permissions granted to the SharePoint Online Web Client Extensibility enterprise application and the SPFx packages that request each one. Administrators only."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "SPFx Permission Audit",
+        "description": "Activates the SPFx Permission Audit web part.",
+        "id": "0aa65879-bcea-45b9-beca-52532b8ed512",
+        "version": "1.1.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/kn-m365-spfx-permission-audit.sppkg"
+  }
+}

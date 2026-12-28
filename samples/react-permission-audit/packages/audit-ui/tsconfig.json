@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "es5",
+    "ignoreDeprecations": "5.0",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "jsx": "react",
+    "lib": ["dom", "es2020", "es2021.intl"],
+    "importHelpers": true,
+    "noImplicitAny": true,
+    "allowUnreachableCode": false,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "inlineSources": true,
+    "types": [],
+
+    "paths": {
+      "@spteck/spfx-react-controls/spfx": [
+        "./node_modules/@spteck/spfx-react-controls/dist/spfx"
+      ]
+    },
+    "rootDir": "src",
+    "outDir": "lib"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "loc/mystrings.d.ts"]
+}
