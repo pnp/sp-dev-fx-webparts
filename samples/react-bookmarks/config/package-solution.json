@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "react-bookmarks-client-side-solution",
+    "id": "f754a48e-fe66-4fd3-8e06-e2da20e86f85",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Personal bookmarks each user can add, edit, reorder and remove - stored per user in a SharePoint list with item-level security and no Microsoft Graph consent."
+      },
+      "longDescription": {
+        "default": "A personal bookmarks web part. Each person adds, edits, reorders and removes their own links; everyone sees only their own. Star or heart marker, list/grid/compact layouts, and a configurable 'show more'."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "react-bookmarks Feature",
+        "description": "The feature that activates elements of the react-bookmarks solution.",
+        "id": "711ffb85-2dd1-43db-8943-b72a2b6a8f74",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/react-bookmarks.sppkg"
+  }
+}
