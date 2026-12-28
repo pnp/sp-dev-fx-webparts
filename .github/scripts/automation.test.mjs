@@ -406,6 +406,52 @@ test('metadata publication has one automatic trigger and serializes current-defa
   assert.equal(config.jobs.process_samples.steps[0].with.ref, '${{ github.event.repository.default_branch }}');
 });
 
+test('metadata publication reports sample counts and errors through the actual shell steps', () => {
+  const config = parse(readFileSync(join(repositoryRoot, '.github', 'workflows', 'combine-samples.yaml'), 'utf8'));
+  const steps = config.jobs.process_samples.steps;
+  const errorScript = steps.find(step => step.name.trim() === 'Check for sample errors').run;
+  const summaryScript = steps.find(step => step.name.trim() === 'Summary').run
+    .replace(/\$\{\{\s*steps\.\s*check_changes\.outputs\.changes\s*\}\}/g, 'false');
+  const directory = mkdtempSync(join(tmpdir(), 'sample-publication-report-'));
+  const execute = script => {
+    const result = spawnSync('bash', ['--noprofile', '--norc', '-e', '-c', script], {
+      cwd: directory, encoding: 'utf8', timeout: 10_000,
+      env: { ...process.env, GITHUB_STEP_SUMMARY: 'summary.md' }
+    });
+    assert.equal(result.status, 0, result.error?.message || result.stderr);
+    assert.equal(result.stderr, '');
+    return result.stdout;
+  };
+  try {
+    mkdirSync(join(directory, '.metadata'));
+    writeFileSync(join(directory, '.metadata', 'samples.json'), JSON.stringify([{}, {}]));
+    for (const hasErrors of [false, true]) {
+      writeFileSync(join(directory, 'summary.md'), '');
+      if (hasErrors) {
+        writeFileSync(join(directory, '.metadata', 'errors.json'), JSON.stringify({
+          errors: [{ file: 'samples/example/assets/sample.json', error: 'Malformed JSON fixture' }]
+        }));
+      }
+      const annotations = execute(errorScript);
+      execute(summaryScript);
+      const summary = readFileSync(join(directory, 'summary.md'), 'utf8');
+      assert.match(summary, /\*\*Valid Samples:\*\* 2/);
+      assert.match(summary, /No changes detected/);
+      if (hasErrors) {
+        assert.match(annotations, /::warning file=samples\/example\/assets\/sample\.json::Malformed JSON fixture/);
+        assert.match(summary, /\*\*Errors Found:\*\* 1/);
+        assert.match(summary, /Malformed JSON fixture/);
+        assert.doesNotMatch(summary, /\*\*No Errors\*\*/);
+      } else {
+        assert.equal(annotations, '');
+        assert.match(summary, /\*\*No Errors\*\*/);
+      }
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('Dependabot approval pins the inspected head and refuses later changes without writing', async () => {
   const config = parse(readFileSync(join(repositoryRoot, '.github', 'workflows', 'merge-dependabot.yml'), 'utf8'));
   const script = config.jobs['auto-merge'].steps[2].with.script;

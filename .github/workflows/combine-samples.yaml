@@ -219,13 +219,13 @@ jobs:
         if: always()
         run: |
           if [ -f .metadata/errors.json ]; then
-            ERROR_COUNT=$(jq '.errors | length' . metadata/errors.json)
+            ERROR_COUNT=$(jq '.errors | length' .metadata/errors.json)
 
             if [ "$ERROR_COUNT" -gt 0 ]; then
               echo "::warning:: Found $ERROR_COUNT sample validation error(s). Check the workflow summary for details."
 
               # Output each error as a warning annotation with file reference
-              jq -r '.errors[] | ":: warning file=\(.file)::\(.error)"' .metadata/errors.json
+              jq -r '.errors[] | "::warning file=\(.file)::\(.error)"' .metadata/errors.json
             fi
           fi
 
@@ -235,7 +235,7 @@ jobs:
           echo "## Sample JSON Combination Results" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
-          if [ -f . metadata/samples.json ]; then
+          if [ -f .metadata/samples.json ]; then
             SAMPLE_COUNT=$(jq '.  | length' .metadata/samples.json)
             echo "✅ **Valid Samples:** $SAMPLE_COUNT" >> $GITHUB_STEP_SUMMARY
           fi
@@ -248,7 +248,7 @@ jobs:
             echo "<details><summary>View errors</summary>" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             echo "\`\`\`json" >> $GITHUB_STEP_SUMMARY
-            cat . metadata/errors.json >> $GITHUB_STEP_SUMMARY
+            cat .metadata/errors.json >> $GITHUB_STEP_SUMMARY
             echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
             echo "</details>" >> $GITHUB_STEP_SUMMARY
           else
