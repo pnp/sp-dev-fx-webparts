@@ -144,15 +144,47 @@ export async function reportValidation({ github, context, core }) {
   }
 }
 
-export function labelAction(event, pr, config) {
-  if (event.number !== pr.number || event.headSha !== pr.head.sha ||
+function configuredLabelAction(event, issue, config) {
+  if (event.number !== issue.number ||
       !['labeled', 'unlabeled'].includes(event.action) || typeof event.label !== 'string') {
-    throw new Error('Invalid or stale PR label event.');
+    throw new Error('Invalid or stale label event.');
   }
-  const present = pr.labels.some(label => label.name === event.label);
+  const present = issue.labels.some(label => label.name === event.label);
   if (present !== (event.action === 'labeled')) return undefined;
   const key = event.action === 'unlabeled' ? `-${event.label}` : event.label;
   return Object.hasOwn(config, key) ? config[key] : undefined;
+}
+
+export function labelAction(event, pr, config) {
+  if (event.headSha !== pr.head.sha) throw new Error('Invalid or stale PR label event.');
+  return configuredLabelAction(event, pr, config);
+}
+
+export async function reportIssueLabel({ github, context, core }) {
+  if (context.eventName !== 'issues' || context.payload.issue.pull_request) {
+    throw new Error('Expected an issue label event, not a pull request.');
+  }
+  const event = {
+    number: context.issue.number, action: context.payload.action, label: context.payload.label.name
+  };
+  const { data: issue } = await github.rest.issues.get({ ...context.repo, issue_number: event.number });
+  if (issue.pull_request) throw new Error('Refusing to process a PR through the issue-label path.');
+  const config = parse(readFileSync(join(repositoryRoot, '.github', 'label-actions.yml'), 'utf8'));
+  const action = configuredLabelAction(event, issue, config);
+  if (!action) {
+    core.info('No current configured action for this issue label event.');
+    return;
+  }
+  if (action.comment) {
+    const marker = `<!-- pnp-label-action:${context.runId} -->`;
+    await updateComment(github, context.repo, issue.number, marker, `${marker}\n${action.comment}`);
+  }
+  if (action.close === true) {
+    const { data: latest } = await github.rest.issues.get({ ...context.repo, issue_number: issue.number });
+    if (latest.state === 'open' && configuredLabelAction(event, latest, config)?.close === true) {
+      await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
+    }
+  }
 }
 
 export async function reportLabel({ github, context, core }, eventPath) {
