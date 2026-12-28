@@ -1,0 +1,18 @@
+{
+  "name": "sp-dev-fx-webparts-automation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "validate:samples": "node validate-samples.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "minimatch": "11.0.20",
+    "yaml": "2.9.1"
+  }
+}

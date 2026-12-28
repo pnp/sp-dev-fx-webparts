@@ -1,0 +1,60 @@
+name: PR automation feedback
+
+on:
+  workflow_run:
+    workflows: [Validate SPFx Web Parts Sample PR, Check for Incomplete Issues]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: pr-feedback-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  feedback:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      # Only default-branch code runs with write permissions. Never check out a PR ref here.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+        working-directory: .github/scripts
+      - name: Recompute sample feedback using trusted rules and GitHub API data
+        if: github.event.workflow_run.name == 'Validate SPFx Web Parts Sample PR'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const { reportValidation } = await import(pathToFileURL(`${process.env.GITHUB_WORKSPACE}/.github/scripts/pr-automation.mjs`));
+            await reportValidation({ github, context, core });
+      - name: Download label event data
+        if: github.event.workflow_run.name == 'Check for Incomplete Issues'
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: pr-label-event
+          path: ${{ runner.temp }}/pr-label-event
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Apply configured actions only for verified current PR labels
+        if: github.event.workflow_run.name == 'Check for Incomplete Issues'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const { reportLabel } = await import(pathToFileURL(`${process.env.GITHUB_WORKSPACE}/.github/scripts/pr-automation.mjs`));
+            await reportLabel({ github, context, core }, `${process.env.RUNNER_TEMP}/pr-label-event/pr-label-event.json`);

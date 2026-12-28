@@ -1,51 +1,38 @@
 name: Validate SPFx Web Parts Sample PR
 
 on:
-  pull_request_target:
+  pull_request:
     branches:
       - "main"
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: sample-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   validate:
     if: github.event.pull_request.user.login != 'dependabot[bot]' && !contains(github.event.pull_request.labels.*.name, 'skip-validation')
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
+    timeout-minutes: 10
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
-
-      - name: Run Validate SPFx Sample PR Action
-        id: validate-spfx-sample-pr
-        uses: pnp/action-pr-validator@v1.1.2
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          pr: ${{ toJson(github.event.pull_request) }}
-          gh-token: ${{ secrets.GITHUB_TOKEN }}
-          postComment: 'true'
-
-      - name: add success label
-        uses: actions-ecosystem/action-add-labels@v1
-        if: steps.validate-spfx-sample-pr.outputs.valid == 'true'
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          labels: "Sample validation: Success"
-
-      - name: remove warning label
-        uses: actions-ecosystem/action-remove-labels@v1
-        if: steps.validate-spfx-sample-pr.outputs.valid == 'true'
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+        working-directory: .github/scripts
+      - name: Check contribution guidance without writing to the PR
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
-          labels: "Sample validation: Warning"
-        continue-on-error: true
-
-      - name: add warning label
-        uses: actions-ecosystem/action-add-labels@v1
-        if: steps.validate-spfx-sample-pr.outputs.valid == 'false'
-        with:
-          labels: "Sample validation: Warning"
-
-      - name: remove success label
-        uses: actions-ecosystem/action-remove-labels@v1
-        if: steps.validate-spfx-sample-pr.outputs.valid == 'false'
-        with:
-          labels: "Sample validation: Success"
-        continue-on-error: true
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const { checkPullRequest } = await import(pathToFileURL(`${process.env.GITHUB_WORKSPACE}/.github/scripts/pr-automation.mjs`));
+            await checkPullRequest({ github, context, core }, 'sample');

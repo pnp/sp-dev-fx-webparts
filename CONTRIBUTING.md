@@ -124,6 +124,27 @@ Each version of SPFx supports only a limited number of Node.js versions. To help
 > [string]::Join( "`n", (gc .nvmrc)) | sc .nvmrc 
 > ```
 
+## Automated contribution checks
+
+Pull requests to `main` run two read-only checks on Ubuntu with Node.js 24. They do not install or execute sample dependencies:
+
+* **PnP Sample.json validation** checks changed, non-deleted `samples/**/assets/sample.json` files locally against `templates/metadata-schema.json`, including calendar dates and every author, thumbnail, and reference. Invalid metadata fails the check.
+* **Validate SPFx Web Parts Sample PR** checks the affected samples against `.github/validate-sample-pr-rules.json`: one sample folder, naming conventions, README and visitor image, Node version file, screenshots, and prohibited generated files. These remain contribution-guidance warnings. Non-sample maintenance PRs are not treated as incomplete samples. The `skip-validation` label skips this guidance check, not metadata validation.
+
+A separate **PR automation feedback** workflow recomputes the results using default-branch code and posts or updates a single comment and the success/warning labels, including on fork PRs. It never executes contributed code or trusts validation results uploaded by a PR. PR-label events pass only event data to this trusted workflow; configured label actions are checked against the current PR head and labels. Issue-label actions continue to run directly.
+
+To run the regression tests or check all existing sample manifests locally, use Node.js 24 and:
+
+```shell
+npm --prefix .github/scripts ci --ignore-scripts
+npm --prefix .github/scripts test
+npm --prefix .github/scripts run validate:samples
+```
+
+For maintainers: both halves of the feedback workflow must be on the default branch before hosted feedback can run. No `pull_request_target` policy exception is needed.
+
+Dependabot's separate workflow verifies its PR provenance and approves only single-dependency patch updates without maintainer changes. The approval asks Dependabot to merge when checks pass; it does not enable GitHub's repository auto-merge setting. This requires a user credential stored as the **Dependabot secret `MYTOKEN`**, not just an Actions secret. The credential's user must have repository write access and the token must allow pull-request writes. The built-in `GITHUB_TOKEN` can approve a PR but cannot authorize `@dependabot merge` commands. Eligible updates fail with an explicit configuration error if this credential is missing; non-patch updates do not need it. Never paste the credential into an issue, PR, workflow file, or logs.
+
 ## Submitting Pull Requests
 
 > If you aren't familiar with how to contribute to open-source repositories using GitHub, or if you find the instructions on this page confusing, [sign up](https://forms.office.com/Pages/ResponsePage.aspx?id=KtIy2vgLW0SOgZbwvQuRaXDXyCl9DkBHq4A2OG7uLpdUREZVRDVYUUJLT1VNRDM4SjhGMlpUNzBORy4u) for one of our [Sharing is Caring](https://pnp.github.io/sharing-is-caring/#pnp-sic-events) events. It's completely free, and we'll guide you through the process.
