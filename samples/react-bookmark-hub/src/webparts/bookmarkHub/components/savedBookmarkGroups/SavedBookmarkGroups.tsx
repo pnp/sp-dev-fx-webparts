@@ -132,7 +132,7 @@ export default class SavedBookmarkGroups extends React.Component<ISavedBookmarkG
         name: 'Title',
         fieldName: 'title',
         minWidth: 150,
-        maxWidth: 200,
+        maxWidth: 320,
         isResizable: true,
         flexGrow: 1,
         isSorted: sortKey === 'title',
@@ -166,7 +166,7 @@ export default class SavedBookmarkGroups extends React.Component<ISavedBookmarkG
         name: 'Labels',
         fieldName: 'labels',
         minWidth: 100,
-        maxWidth: 400,
+        maxWidth: 600,
         isResizable: true,
         flexGrow: 1,
         onRender: (item: IBookmark) => {
@@ -202,8 +202,8 @@ export default class SavedBookmarkGroups extends React.Component<ISavedBookmarkG
         key: 'group',
         name: 'Change Group',
         fieldName: 'group',
-        minWidth: 60,
-        maxWidth: 80,
+        minWidth: 160,
+        maxWidth: 200,
         isResizable: true,
         onRender: (item: IBookmark) => (
           <Stack horizontal verticalAlign="center" tokens={{ childrenGap: 4 }}>
@@ -212,7 +212,7 @@ export default class SavedBookmarkGroups extends React.Component<ISavedBookmarkG
               placeholder="Change group..."
               selectedKey={null}
               options={groupOptions}
-              styles={{ root: { minWidth: 30, width: '100%' } }}
+              styles={{ root: { minWidth: 120 } }}
               onChange={(_ev, option) => {
                 if (!option) return;
                 const group = groups.find((g: IBookmarkGroup) => g.index === option.key);

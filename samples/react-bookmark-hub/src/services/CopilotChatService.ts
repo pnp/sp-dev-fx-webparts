@@ -56,54 +56,41 @@ export class CopilotChatService implements ICopilotChatService {
       throw new Error("Message text is required and cannot be empty.");
     }
 
-    try {
-      const requestBody: ChatMessageRequest = {
-        message: {
-          text: messageText.trim(),
-        },
-        locationHint: {
-          timeZone:
-            options?.timeZone ||
-            Intl.DateTimeFormat().resolvedOptions().timeZone ||
-            "UTC",
-        },
-      };
+    const requestBody: ChatMessageRequest = {
+      message: { text: messageText.trim(), },
+      locationHint: { timeZone: options?.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC", },
+    };
 
-      if (options?.additionalContext && options.additionalContext.length > 0) {
-        requestBody.additionalContext = options.additionalContext;
-      }
-
-      let contextualResources: CopilotContextualResources | undefined;
-      if (options?.contextualResources) {
-        contextualResources = { ...options.contextualResources };
-      } else {
-        contextualResources = {};
-        if (options?.files && options.files.length > 0) {
-          contextualResources.files = options.files;
-        }
-        if (options?.webSearchEnabled !== undefined) {
-          contextualResources.webContext = { isWebEnabled: options.webSearchEnabled };
-        }
-        if (Object.keys(contextualResources).length === 0) {
-          contextualResources = undefined;
-        }
-      }
-
-      if (contextualResources) {
-        requestBody.contextualResources = contextualResources;
-      }
-
-      const response: CopilotConversation = await CopilotChatService._msGraphClient
-        .api(`/copilot/conversations/${conversationId}/chat`)
-        .version("beta")
-        .post(requestBody);
-
-      return response;
-    } catch (error) {
-      const msg = error instanceof Error ? error.message : "Unknown error";
-      console.error("[CopilotChatService] Error sending chat message:", error);
-      throw new Error(`Failed to send chat message: ${msg}`);
+    if (options?.additionalContext && options.additionalContext.length > 0) {
+      requestBody.additionalContext = options.additionalContext;
     }
+
+    let contextualResources: CopilotContextualResources | undefined;
+    if (options?.contextualResources) {
+      contextualResources = { ...options.contextualResources };
+    } else {
+      contextualResources = {};
+      if (options?.files && options.files.length > 0) {
+        contextualResources.files = options.files;
+      }
+      if (options?.webSearchEnabled !== undefined) {
+        contextualResources.webContext = { isWebEnabled: options.webSearchEnabled };
+      }
+      if (Object.keys(contextualResources).length === 0) {
+        contextualResources = undefined;
+      }
+    }
+
+    if (contextualResources) {
+      requestBody.contextualResources = contextualResources;
+    }
+
+    const response: CopilotConversation = await CopilotChatService._msGraphClient
+      .api(`/copilot/conversations/${conversationId}/chat`)
+      .version("beta")
+      .post(requestBody);
+
+    return response;
   }
 
   public async CreateCopilotConversation(): Promise<CopilotConversation> {

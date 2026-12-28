@@ -156,8 +156,9 @@ export default class BookmarkList extends React.Component<IBookmarkListProps, IB
         name: 'Title',
         fieldName: 'title',
         minWidth: 150,
-        maxWidth: 260,
+        maxWidth: 320,
         isResizable: true,
+        flexGrow: 1,
         isSorted: sortKey === 'title',
         isSortedDescending: sortKey === 'title' && isSortedDescending,
         onColumnClick: this._onColumnHeaderClick,
@@ -171,8 +172,8 @@ export default class BookmarkList extends React.Component<IBookmarkListProps, IB
         key: 'date',
         name: 'Date',
         fieldName: 'date',
-        minWidth: 100,
-        maxWidth: 120,
+        minWidth: 90,
+        maxWidth: 110,
         isSorted: sortKey === 'date',
         isSortedDescending: sortKey === 'date' && isSortedDescending,
         onColumnClick: this._onColumnHeaderClick,
@@ -188,9 +189,10 @@ export default class BookmarkList extends React.Component<IBookmarkListProps, IB
         key: 'labels',
         name: 'Labels',
         fieldName: 'labels',
-        minWidth: 150,
-        maxWidth: 250,
+        minWidth: 100,
+        maxWidth: 600,
         isResizable: true,
+        flexGrow: 1,
         onRender: (item: IBookmark) => {
           const { onRemoveLabel } = this.props;
           return (
@@ -222,8 +224,9 @@ export default class BookmarkList extends React.Component<IBookmarkListProps, IB
         key: 'group',
         name: 'Assign Group',
         fieldName: 'group',
-        minWidth: 120,
+        minWidth: 160,
         maxWidth: 200,
+        isResizable: true,
         onRender: (item: IBookmark) => (
           <Stack horizontal verticalAlign="center" tokens={{ childrenGap: 4 }}>
             <Dropdown
@@ -231,7 +234,7 @@ export default class BookmarkList extends React.Component<IBookmarkListProps, IB
               placeholder="Assign to group..."
               selectedKey={null}
               options={groupOptions}
-              styles={{ root: { minWidth: 120, width: '100%' } }}
+              styles={{ root: { minWidth: 120 } }}
               onChange={(_ev, option) => {
                 if (!option) return;
                 const group = groups.find((g: IBookmarkGroup) => g.index === option.key);
@@ -287,13 +290,13 @@ export default class BookmarkList extends React.Component<IBookmarkListProps, IB
 
   public render(): React.ReactElement<IBookmarkListProps> {
     const { currentPage, isCopilotLoading, labelSelectorTarget, selectedBookmark } = this.state;
-    const { hasCopilotSuggestions, onCopilotApprove, onCopilotDecline, savedBookmarks, availableLabels, onAssignLabels, searchQuery } = this.props;
+    const { hasCopilotSuggestions, onCopilotApprove, onCopilotDecline, savedBookmarks, availableLabels, onAssignLabels, searchQuery, copilotStatusLabel } = this.props;
     const sorted = this._getSortedBookmarks();
     const paged = sorted.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
     const renderCopilotActions = (): React.ReactElement => {
       if (isCopilotLoading) {
-        return <Spinner size={SpinnerSize.small} label="Organizing with Copilot…" labelPosition="right" />;
+        return <Spinner size={SpinnerSize.small} label={copilotStatusLabel ?? "Organizing with Copilot…"} labelPosition="right" />;
       }
       if (hasCopilotSuggestions) {
         return (
@@ -333,8 +336,10 @@ export default class BookmarkList extends React.Component<IBookmarkListProps, IB
       <div className={styles.container}>
         <Stack
           horizontal
+          wrap
           verticalAlign="center"
           horizontalAlign="space-between"
+          tokens={{ childrenGap: 8 }}
           className={styles.headerContainer}
         >
           <h2 className={styles.header}>Not assigned bookmarks</h2>

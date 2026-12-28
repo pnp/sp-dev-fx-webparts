@@ -6,6 +6,8 @@ export interface IBookmarkHubState {
   appData: IAppData;
   isLoading: boolean;
   hasCopilotSuggestions: boolean;
+  copilotStatus?: string;
+  preSuggestionAppData?: IAppData;
   searchQuery: string;
   activeLabelFilters: string[];
 }
