@@ -17,10 +17,22 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: dessant/label-actions@102faf474a544be75fbaf4df54e73d3c515a0e65 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          github-token: ${{ github.token }}
-          process-only: issues
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+        working-directory: .github/scripts
+      - name: Apply configured issue-label actions without token-length restrictions
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const { reportIssueLabel } = await import(pathToFileURL(`${process.env.GITHUB_WORKSPACE}/.github/scripts/pr-automation.mjs`));
+            await reportIssueLabel({ github, context, core });
 
   pr-label-event:
     if: github.event_name == 'pull_request'

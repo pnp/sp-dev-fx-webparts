@@ -143,6 +143,8 @@ npm --prefix .github/scripts run validate:samples
 
 For maintainers: both halves of the feedback workflow must be on the default branch before hosted feedback can run. No `pull_request_target` policy exception is needed.
 
+Issue-label actions use the same local configuration and GitHub API client as trusted PR feedback, without the legacy third-party action's token-length limit. Sample metadata publication runs once per relevant push to `main` (or manual dispatch), not again on merged-PR closure, and serializes its runs to avoid competing generated-metadata pushes.
+
 Dependabot's separate workflow verifies its PR provenance and approves only single-dependency patch updates without maintainer changes. The approval asks Dependabot to merge when checks pass; it does not enable GitHub's repository auto-merge setting. This requires a user credential stored as the **Dependabot secret `MYTOKEN`**, not just an Actions secret. The credential's user must have repository write access and the token must allow pull-request writes. The built-in `GITHUB_TOKEN` can approve a PR but cannot authorize `@dependabot merge` commands. Eligible updates fail with an explicit configuration error if this credential is missing; non-patch updates do not need it. Never paste the credential into an issue, PR, workflow file, or logs.
 
 ## Submitting Pull Requests

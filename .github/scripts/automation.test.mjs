@@ -7,7 +7,7 @@ import test from 'node:test';
 import { parse } from 'yaml';
 import { createMetadataValidator, repositoryRoot } from './validate-samples.mjs';
 import { validateSamplePr } from './validate-pr.mjs';
-import { checkPullRequest, currentPullRequests, inspectPullRequest, labelAction, reportLabel, reportValidation } from './pr-automation.mjs';
+import { checkPullRequest, currentPullRequests, inspectPullRequest, labelAction, reportIssueLabel, reportLabel, reportValidation } from './pr-automation.mjs';
 
 const json = path => JSON.parse(readFileSync(join(repositoryRoot, path), 'utf8'));
 const schema = json('templates/metadata-schema.json');
@@ -330,6 +330,44 @@ test('verified label events execute only the trusted configured comment and clos
   }
 });
 
+test('issue label actions post trusted configured comments and close only after checking current labels', async () => {
+  const fixture = apiFixture();
+  fixture.current.labels = [{ name: 'status:invalid-issue' }];
+  fixture.github.rest.issues.get = async () => ({ data: fixture.current });
+  fixture.github.rest.issues.update = async options => fixture.writes.push(['close-issue', options]);
+  const context = {
+    repo, issue: { number: 42 }, eventName: 'issues', runId: 456,
+    payload: { issue: { number: 42 }, action: 'labeled', label: { name: 'status:invalid-issue' } }
+  };
+  await reportIssueLabel({ github: fixture.github, context, core: { info() {} } });
+  assert.deepEqual(fixture.writes.map(([method]) => method), ['comment', 'close-issue']);
+  assert.match(fixture.writes[0][1].body, /Thank you for your submission/);
+  assert.equal(fixture.writes[1][1].issue_number, 42);
+  fixture.writes.length = 0;
+  fixture.current.labels = [];
+  await reportIssueLabel({ github: fixture.github, context, core: { info() {} } });
+  assert.deepEqual(fixture.writes, []);
+});
+
+test('issue label actions reject PR events and do not close for comment-only labels', async () => {
+  const fixture = apiFixture();
+  fixture.current.labels = [{ name: 'status:wrong-author' }];
+  fixture.github.rest.issues.get = async () => ({ data: fixture.current });
+  fixture.github.rest.issues.update = async () => { throw new Error('Must not close'); };
+  const context = {
+    repo, issue: { number: 42 }, eventName: 'issues', runId: 456,
+    payload: { issue: { number: 42 }, action: 'labeled', label: { name: 'status:wrong-author' } }
+  };
+  await reportIssueLabel({ github: fixture.github, context, core: { info() {} } });
+  assert.deepEqual(fixture.writes.map(([method]) => method), ['comment']);
+  await assert.rejects(reportIssueLabel({
+    github: fixture.github, context: { ...context, eventName: 'pull_request' }, core: { info() {} }
+  }), /Expected an issue label event/);
+  fixture.current.pull_request = {};
+  await assert.rejects(reportIssueLabel({ github: fixture.github, context, core: { info() {} } }),
+    /Refusing to process a PR/);
+});
+
 test('workflow boundaries keep fork checks read-only, issue actions writable and feedback on default-branch code', () => {
   const workflow = name => parse(readFileSync(join(repositoryRoot, '.github', 'workflows', name), 'utf8'));
   for (const filename of ['validate-sample.yml', 'validate-sample-pr.yml']) {
@@ -343,6 +381,8 @@ test('workflow boundaries keep fork checks read-only, issue actions writable and
   assert.deepEqual(labels.on.pull_request.types, ['labeled', 'unlabeled']);
   assert.equal(labels.jobs.reaction.if, "github.event_name == 'issues'");
   assert.equal(labels.jobs.reaction.permissions.issues, 'write');
+  assert.equal(labels.jobs.reaction.steps[0].with.ref, '${{ github.event.repository.default_branch }}');
+  assert.ok(!labels.jobs.reaction.steps.some(step => step.uses?.startsWith('dessant/label-actions@')));
   assert.ok(!labels.jobs['pr-label-event'].permissions);
   const feedback = workflow('pr-feedback.yml');
   assert.equal(feedback.jobs.feedback.steps[0].with.ref, '${{ github.event.repository.default_branch }}');
@@ -355,6 +395,15 @@ test('workflow boundaries keep fork checks read-only, issue actions writable and
   assert.match(approval.with.script, /commit_id: expected.head.sha/);
   assert.equal(approval.with['github-token'], '${{ secrets.mytoken }}');
   assert.match(dependabot.jobs['auto-merge'].steps[1].with.script, /Dependabot secret MYTOKEN/);
+});
+
+test('metadata publication has one automatic trigger and serializes current-default-branch writers', () => {
+  const config = parse(readFileSync(join(repositoryRoot, '.github', 'workflows', 'combine-samples.yaml'), 'utf8'));
+  assert.deepEqual(Object.keys(config.on).sort(), ['push', 'workflow_dispatch']);
+  assert.deepEqual(config.on.push.branches, ['main']);
+  assert.equal(config.concurrency['cancel-in-progress'], false);
+  assert.ok(config.concurrency.group);
+  assert.equal(config.jobs.process_samples.steps[0].with.ref, '${{ github.event.repository.default_branch }}');
 });
 
 test('Dependabot approval pins the inspected head and refuses later changes without writing', async () => {
