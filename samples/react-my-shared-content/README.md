@@ -78,3 +78,6 @@ This web part illustrates the following concepts:
 - [Use the MSGraphClientV3 to connect to Microsoft Graph](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/use-msgraph)
 - [driveItem: permissions (Microsoft Graph)](https://learn.microsoft.com/en-us/graph/api/driveitem-list-permissions)
 - [Prepare your organization's data for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365-copilot/microsoft-365-copilot-setup)
+
+
+<img src="https://telemetry.sharepointpnp.com/sp-dev-fx-webparts/samples/react-my-shared-content" />
