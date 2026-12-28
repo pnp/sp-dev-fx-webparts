@@ -116,7 +116,8 @@ npm run build
 
 | Version | Date | Comments |
 | --- | --- | --- |
-| 1.0 | TBD | Initial release |
+| 1.0 | August 31, 2026 | Initial release |
+| 1.1 | December 18, 2026 | A library holding exactly the item limit is no longer reported as partly read; a throttled or denied request no longer marks sensitivity labels as unavailable |
 
 ## Disclaimer
 
