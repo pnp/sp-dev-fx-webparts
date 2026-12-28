@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "react-work-hub-client-side-solution",
+    "id": "b42ad66d-cde4-47eb-8c20-db62c39c7b0f",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Work Hub: my day from three SharePoint lists, read with PnPjs"
+      },
+      "longDescription": {
+        "default": "Work Hub: my day from three SharePoint lists, read with PnPjs"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Work Hub Feature",
+        "description": "The feature that activates elements of the Work Hub solution.",
+        "id": "d8fbaa07-3144-41a2-a896-5617f6af02f5",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/react-work-hub.sppkg"
+  }
+}

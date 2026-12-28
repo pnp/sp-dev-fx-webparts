@@ -1,0 +1,655 @@
+// Work Hub uses a fixed, branded visual style instead of SharePoint theme tokens.
+// Change the variables below to match your own brand.
+// In read mode the app covers the whole window (.fullScreen), so none of SharePoint's chrome is visible;
+// it does this from its own element only and never restyles SharePoint's DOM. In edit mode SharePoint's UI shows.
+// The "Cover the whole window" property turns this off, so the web part stays inside a normal page.
+
+$page-bg: #F1F0EE;
+$card-bg: #FAF8F5;
+$white: #FFFFFF;
+$ink: #1B1A19;
+$sub: #58544F;
+$mute: #B8B1A8;
+$line: #E8E4DE;
+$red: #BE1230;
+$red-light: #EE4848;
+$red-tint: #FBE8EB;
+$hero-sub: #FFD6D6;
+$ok: #1F7A4D;
+$ok-bg: #E6F4EC;
+$warn: #9A6700;
+$warn-bg: #FFF4D6;
+$mute-bg: #EEEAE4;
+$radius: 36px;
+$card-shadow: 0 24px 60px rgba(60, 40, 30, .10);
+$hero-shadow: 0 30px 60px rgba(190, 18, 48, .35);
+$font: Inter, 'Segoe UI', 'Segoe UI Web (West European)', system-ui, -apple-system, sans-serif;
+$stack-below: 1000px;
+$sidebar-w: 248px;
+
+.workHub {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  background: $page-bg;
+  color: $ink;
+  font-family: $font;
+  -webkit-font-smoothing: antialiased;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+.fullScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  overflow: auto;
+  min-height: 0;
+}
+
+// App shell: side menu + main column
+.app {
+  display: grid;
+  grid-template-columns: $sidebar-w minmax(0, 1fr);
+  min-height: 100vh;
+
+  @media (max-width: $stack-below) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.main {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 32px 40px 28px;
+
+  @media (max-width: $stack-below) {
+    padding: 20px 16px;
+  }
+}
+
+// Side menu
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 20px;
+  background: $card-bg;
+  border-right: 1.5px solid $line;
+  overflow-y: auto;
+
+  @media (max-width: $stack-below) {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1.5px solid $line;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 26px;
+  padding: 0 12px;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  color: $ink;
+}
+
+.brandSite {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: $sub;
+  margin-top: 2px;
+}
+
+.navGroup {
+  margin: 18px 12px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: $mute;
+}
+
+.navList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.navBottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1.5px solid $line;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: $sub;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    background: $mute-bg;
+    color: $ink;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $red;
+    outline-offset: 2px;
+  }
+
+  svg {
+    flex: none;
+  }
+}
+
+.navCurrent {
+  background: $white;
+  color: $ink;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(60, 40, 30, .08);
+
+  svg {
+    color: $red;
+  }
+
+  &:hover {
+    background: $white;
+  }
+}
+
+.navText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navBadge {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: $red-tint;
+  color: $red;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+// Header
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.greeting {
+  margin: 0;
+  font-family: $font;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $ink;
+}
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    width: 240px;
+    height: 42px;
+    padding: 0 16px 0 42px;
+    border: 1.5px solid $line;
+    border-radius: 999px;
+    background: $white;
+    color: $ink;
+    font-family: $font;
+    font-size: 14px;
+    outline: none;
+    appearance: none;
+
+    &::placeholder {
+      color: $mute;
+    }
+
+    &:focus-visible {
+      border-color: $red;
+    }
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  color: $sub;
+  pointer-events: none;
+}
+
+.avatar {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: $red;
+  color: $white;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: none;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: $red;
+  flex: none;
+}
+
+.pill {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  background: $white;
+  border: 1.5px solid $line;
+  border-radius: 999px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: $sub;
+}
+
+// Grid
+.grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 24px;
+
+  @media (max-width: $stack-below) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: $card-bg;
+  border-radius: $radius;
+  padding: 32px;
+  box-shadow: $card-shadow;
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-family: $font;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .04em;
+  color: $red;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 18px;
+  font-family: $font;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $ink;
+}
+
+.message {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: $sub;
+}
+
+// Hero
+.hero {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  background: linear-gradient(180deg, $red-light, $red);
+  color: $white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: $hero-shadow;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -120px;
+    top: -180px;
+    width: 520px;
+    height: 360px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .22);
+    filter: blur(60px);
+  }
+
+  > * {
+    position: relative;
+  }
+
+  .kicker {
+    color: $hero-sub;
+  }
+
+  .message {
+    color: $hero-sub;
+  }
+
+  @media (max-width: $stack-below) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.big {
+  margin: 26px 0 6px;
+  font-family: $font;
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  color: $white;
+
+  @media (max-width: $stack-below) {
+    font-size: 88px;
+  }
+}
+
+.heroContext {
+  margin: 0;
+  font-size: 17px;
+  color: $hero-sub;
+}
+
+.bars {
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 92px 1fr 44px;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.barName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track {
+  height: 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .22);
+}
+
+.fill {
+  height: 14px;
+  border-radius: 8px;
+  background: $white;
+}
+
+// Stats and rows
+.stats {
+  display: flex;
+  gap: 28px;
+  margin: 0 0 8px;
+}
+
+.stat {
+  font-size: 13px;
+  color: $sub;
+
+  strong {
+    display: block;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $ink;
+  }
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1.5px solid $line;
+  font-size: 15px;
+  font-weight: 600;
+  color: $ink;
+}
+
+.wide {
+  grid-column: 2 / 4;
+
+  @media (max-width: $stack-below) {
+    grid-column: auto;
+  }
+
+  .rows {
+    margin-top: 0;
+  }
+}
+
+// Status tags
+.tag {
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+
+.tagOk {
+  background: $ok-bg;
+  color: $ok;
+}
+
+.tagWarn {
+  background: $warn-bg;
+  color: $warn;
+}
+
+.tagRed {
+  background: $red-tint;
+  color: $red;
+}
+
+.tagMute {
+  background: $mute-bg;
+  color: $sub;
+}
+
+// Footer
+.foot {
+  margin-top: 22px;
+  color: $sub;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footDot {
+  color: $sub;
+  margin-right: 6px;
+}
+
+// Error card
+.errorCard {
+  grid-column: 1 / 4;
+
+  @media (max-width: $stack-below) {
+    grid-column: auto;
+  }
+}
+
+.errorList {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  font-size: 15px;
+  color: $ink;
+
+  li + li {
+    margin-top: 6px;
+  }
+}
+
+// Loading skeleton
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: .55; }
+  100% { opacity: 1; }
+}
+
+.skeleton {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skelLine {
+  height: 14px;
+  border-radius: 8px;
+  background: $mute-bg;
+  margin-top: 14px;
+}
+
+.skelBig {
+  height: 96px;
+  width: 55%;
+  border-radius: 18px;
+  background: $mute-bg;
+  margin-top: 22px;
+}
+
+.hero .skelLine,
+.hero .skelBig {
+  background: rgba(255, 255, 255, .25);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+// Narrow windows: the side menu becomes one compact, horizontally scrolling bar above the content.
+@media (max-width: $stack-below) {
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .brand {
+    margin: 0 8px 0 0;
+    padding: 0;
+    flex: none;
+  }
+
+  .brandSite,
+  .navGroup {
+    display: none;
+  }
+
+  .navList {
+    display: flex;
+    gap: 4px;
+    flex: none;
+  }
+
+  .navBottom {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .navItem {
+    white-space: nowrap;
+  }
+}
+
+// Inside a normal page (full screen off) the hub takes only the height it needs.
+.inPage {
+  border-radius: $radius;
+  overflow: hidden;
+
+  .app {
+    min-height: 0;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+}

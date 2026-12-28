@@ -1,0 +1,23 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "same",
+    "solutionName": "react-work-hub",
+    "environment": "spo",
+    "packageManager": "npm",
+    "skipFeatureDeployment": true,
+    "useGulp": false,
+    "componentType": "webpart",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "componentName": "WorkHub",
+    "framework": "react",
+    "componentDescription": "Work Hub",
+    "nodeVersion": "24.22.2",
+    "template": "react",
+    "sdksVersions": {},
+    "version": "1.24.0",
+    "libraryName": "work-hub",
+    "libraryId": "b42ad66d-cde4-47eb-8c20-db62c39c7b0f",
+    "solutionShortDescription": "Work Hub: my day from three SharePoint lists, read with PnPjs"
+  }
+}
