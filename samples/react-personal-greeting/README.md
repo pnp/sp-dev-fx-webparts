@@ -2,9 +2,11 @@
 
 ## Summary
 
-The web part pulls in the current user's name and displays it on the page. The greeting text before the name is customizable through the property pane. Additionally the position of the greeting and color of the text can be adjusted through the property pane as well.
+The web part pulls in the current user's name and displays it on the page. The greeting text before the name is customizable through the property pane. Additionally the position of the greeting, the color of the text, the background color and the padding can be adjusted through the property pane. The web part follows the background and text colors of the section it is placed in, so it blends into colored sections.
 
 ![Personal Greeting web part in action](assets/react-personal-greeting.gif)
+
+![Personal Greeting web parts with a custom background color, and with a transparent background in a colored section](assets/react-personal-greeting-backgrounds.png)
 
 ## Compatibility
 
@@ -41,6 +43,7 @@ This sample is optimally compatible with the following environment configuration
 
 | Version | Date | Comments |
 |---|---|---|
+| 2.1 | December 16, 2026 | Added background color and padding options, and support for section background colors |
 | 2.0 | September 13, 2026 | Upgraded to SPFx v1.23.2 |
 | 1.1 | September 24, 2020 | Updated the SPFx version and added font-size configuration |
 | 1.0 | April 14, 2020 | Initial release |
@@ -69,9 +72,10 @@ To use the hosted workbench, replace `{tenantDomain}` in `config/serve.json` wit
 This web part demonstrates:
 
 * Reading the current user's display name from the SPFx page context
-* Configuring greeting text, alignment, font size, and text color in the property pane
+* Configuring greeting text, alignment, font size, text color, background color, and padding in the property pane
+* Supporting section background colors with `supportsThemeVariants` and the theme variant passed to `onThemeChanged`
 * Rendering a Fluent UI placeholder until the greeting is configured
-* Integrating a Fluent UI color picker as a custom property pane field
+* Integrating Fluent UI color pickers as custom property pane fields
 * Building and packaging an SPFx solution with the Heft toolchain
 
 ## Help
