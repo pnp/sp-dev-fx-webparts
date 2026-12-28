@@ -1,5 +1,14 @@
+export interface ITabItem {
+  Id?: string;
+  Title: string;
+  Content?: string;
+  TargetAudience?: string;
+  TargetAudienceName?: string;
+  uniqueId?: string;
+}
+
 export interface ITabAccordionWebPartProps {
-  tabs: any[];
+  tabs: ITabItem[];
   type: string;
   title: string;
   accordion: boolean;
@@ -45,11 +54,7 @@ export interface ITabAccordionWebPartProps {
   tabsMultiLanguage: {
     [language: string]: {
       title: string;
-      tabs: {
-        Title: string;
-        Content: string;
-        Id: string;
-      }[];
+      tabs: ITabItem[];
     }
   };
 }

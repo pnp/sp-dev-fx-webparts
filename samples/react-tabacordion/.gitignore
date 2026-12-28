@@ -31,3 +31,9 @@ obj
 
 # Styles Generated Code
 *.scss.ts
+
+# Heft build output
+lib-dts
+lib-commonjs
+lib-esm
+jest-output

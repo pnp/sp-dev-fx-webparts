@@ -1,5 +1,5 @@
 {
-  "extends": "./node_modules/@microsoft/rush-stack-compiler-4.7/includes/tsconfig-web.json",
+  "extends": "./node_modules/@microsoft/spfx-web-build-rig/profiles/default/tsconfig-base.json",
   "compilerOptions": {
     "target": "es2019",
     "forceConsistentCasingInFileNames": true,
@@ -13,6 +13,7 @@
     "outDir": "lib",
     "inlineSources": false,
     "strictNullChecks": false,
+    "noImplicitAny": false,
     "noUnusedLocals": false,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
@@ -31,5 +32,11 @@
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx"
-  ]
+  ],
+  "watchOptions": {
+    "excludeDirectories": [
+      "**/teams",
+      "**/temp/copilot"
+    ]
+  }
 }

@@ -2,9 +2,10 @@ import { DisplayMode } from "@microsoft/sp-core-library";
 import { WebPartContext } from "@microsoft/sp-webpart-base";
 import { IReadonlyTheme } from "@microsoft/sp-component-base";
 import { GraphService } from "../services/GraphService";
+import { ITabItem } from "../ITabAccordionWebPartProps";
 
 export interface ICAccordionProps {  
-  tabs: any[]; 
+  tabs: ITabItem[]; 
   displayMode: DisplayMode;
   guid: string;
   title: string;

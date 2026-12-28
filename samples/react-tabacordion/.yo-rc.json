@@ -3,11 +3,12 @@
     "plusBeta": false,
     "isCreatingSolution": true,
     "environment": "spo",
-    "version": "1.20.0",
+    "version": "1.24.2",
     "libraryName": "react-tabacordion",
     "libraryId": "e516c8e2-da07-4dba-a522-ae36ec31e879",
     "packageManager": "npm",
     "isDomainIsolated": false,
-    "componentType": "webpart"
+    "componentType": "webpart",
+    "useGulp": false
   }
 }

@@ -26,7 +26,6 @@ import TabComponent from './components/CTab';
 import { ICTabProps } from './components/ICTabProps';
 import AccordionComponent from './components/CAccordion';
 import { ICAccordionProps } from './components/ICAccordionProps';
-import { SPComponentLoader } from '@microsoft/sp-loader';
 import { initializeIcons } from '@fluentui/react/lib/Icons';
 import { GraphService } from './services/GraphService';
 import { SharePointService } from './services/SharePointService';
@@ -34,7 +33,8 @@ import { LanguageService } from './services/LanguageService';
 import { ThemeProvider, ThemeChangedEventArgs, IReadonlyTheme } from '@microsoft/sp-component-base';
 import { LanguageSelector } from './components/LanguageSelector';
 import 'tinymce';
-import { ITabAccordionWebPartProps } from './ITabAccordionWebPartProps';
+import { ITabAccordionWebPartProps, ITabItem } from './ITabAccordionWebPartProps';
+import { Group } from '@microsoft/microsoft-graph-types';
 
 // Initialize Fluent UI icons
 initializeIcons();
@@ -52,7 +52,8 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
   private _languageService: LanguageService;
 
   // Audience Targeting
-  private _availableGroups: any[] = [];
+  private _availableGroups: Group[] = [];
+  private _languageSelectorContainer: HTMLElement | undefined;
 
   protected get propertiesMetadata(): IWebPartPropertiesMetadata {
     return {
@@ -200,7 +201,7 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
 
   private _handleThemeChangedEvent(args: ThemeChangedEventArgs): void {
     this._themeVariant = args.theme;
-    this.render();
+    this._rerender();
   }
 
   private async loadListData(): Promise<void> {
@@ -228,7 +229,7 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
       this.properties.tabs = tabs;
 
       // Re-render the web part
-      this.render();
+      this._rerender();
     } catch (error) {
       console.error('Error loading list data:', error);
       // Handle error (could show a message on the web part)
@@ -260,13 +261,13 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
     }
   }
 
-  private async filterTabsByAudience(tabs: any[]): Promise<any[]> {
+  private async filterTabsByAudience(tabs: ITabItem[]): Promise<ITabItem[]> {
     if (!this.properties.enableAudienceTargeting) {
       return tabs;
     }
 
     try {
-      const result = [];
+      const result: ITabItem[] = [];
 
       for (const tab of tabs) {
         // If no target audience or "everyone", include the tab
@@ -289,7 +290,7 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
     }
   }
 
-  private getLanguageSpecificContent(): { title: string, tabs: any[] } {
+  private getLanguageSpecificContent(): { title: string, tabs: ITabItem[] } {
     if (!this.properties.enableMultiLanguage || !this._languageService) {
       return {
         title: this.properties.title,
@@ -319,11 +320,13 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
     console.log('Web Part Render Called');
 
     // Get language-specific content
-    let { title, tabs } = this.getLanguageSpecificContent();
+    const languageContent = this.getLanguageSpecificContent();
+    const title = languageContent.title;
+    let tabs = languageContent.tabs;
 
     // Create tabContent string for backward compatibility
     this.properties.tabContent = "";
-    tabs.map((tab: any, tabindex: number) => {
+    tabs.forEach((tab) => {
       this.properties.tabContent += tab.Title + "," + tab.Content + "|";
     });
 
@@ -333,10 +336,11 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
     }
 
     // Create the language selector if needed
+    this._disposeLanguageSelector();
     if (this.displayMode === DisplayMode.Read && this.properties.enableMultiLanguage) {
-      const languageSelectorContainer = document.createElement('div');
-      languageSelectorContainer.className = 'language-selector-container';
-      this.domElement.appendChild(languageSelectorContainer);
+      this._languageSelectorContainer = document.createElement('div');
+      this._languageSelectorContainer.className = 'language-selector-container';
+      this.domElement.appendChild(this._languageSelectorContainer);
 
       const languageSelectorElement = React.createElement(
         LanguageSelector,
@@ -347,12 +351,12 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
             // Store the user's language preference
             localStorage.setItem('preferredLanguage', language);
             // Force re-render
-            this.render();
+            this._rerender();
           }
         }
       );
 
-      ReactDom.render(languageSelectorElement, languageSelectorContainer);
+      ReactDom.render(languageSelectorElement, this._languageSelectorContainer);
     }
 
     // Create the appropriate element based on display type and device
@@ -428,20 +432,24 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
     );
 
     // Render the appropriate component based on device and settings
-    if (this.isMobile) {
-      ReactDom.render(elementAccordion, this.domElement);
-    }
-    else {
-      if (this.properties.type == "Accordion") {
-        ReactDom.render(elementAccordion, this.domElement);
-      }
-      else {
-        ReactDom.render(elementTab, this.domElement);
-      }
+    const element = this.isMobile || this.properties.type === "Accordion" ? elementAccordion : elementTab;
+    ReactDom.render(element, this.domElement);
+  }
+
+  private _rerender(): void {
+    this.render().catch((error: unknown) => console.error('Error rendering web part:', error));
+  }
+
+  private _disposeLanguageSelector(): void {
+    if (this._languageSelectorContainer) {
+      ReactDom.unmountComponentAtNode(this._languageSelectorContainer);
+      this._languageSelectorContainer.remove();
+      this._languageSelectorContainer = undefined;
     }
   }
 
   protected onDispose(): void {
+    this._disposeLanguageSelector();
     ReactDom.unmountComponentAtNode(this.domElement);
     if (this._themeProvider) {
       this._themeProvider.themeChangedEvent.remove(this, this._handleThemeChangedEvent);
@@ -701,7 +709,7 @@ export default class TabAccordionWebPart extends BaseClientSideWebPart<ITabAccor
                     this.properties.contentFontSize = 16;
                     this.properties.contentFontFamily = '"Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif';
 
-                    this.render();
+                    this._rerender();
                   }
                 })
               ]
