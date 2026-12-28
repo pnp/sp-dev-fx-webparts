@@ -2,13 +2,68 @@ name: Auto-Merge Dependabot
 
 on:
   pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: dependabot-approval-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   auto-merge:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v2
-      - uses: ahmadnassri/action-dependabot-auto-merge@v2
+      - name: Verify Dependabot provenance and update type
+        id: metadata
+        uses: dependabot/fetch-metadata@21025c705c08248db411dc16f3619e6b5f9ea21a # v2
+        with:
+          github-token: ${{ github.token }}
+      - name: Require a separately provisioned Dependabot merge credential
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' &&
+          steps.metadata.outputs.dependency-names != '' &&
+          !contains(steps.metadata.outputs.dependency-names, ',') &&
+          steps.metadata.outputs.maintainer-changes == 'false'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          AUTOMERGE_TOKEN: ${{ secrets.mytoken }}
+        with:
+          script: |
+            if (!process.env.AUTOMERGE_TOKEN) {
+              core.setFailed('Configure the Dependabot secret MYTOKEN with a user token that has repository write access and pull-request write permission. Actions secrets are unavailable to Dependabot PRs. GITHUB_TOKEN cannot authorize @dependabot merge commands.');
+            }
+      - name: Approve patch updates and ask Dependabot to merge when checks pass
+        if: >-
+          success() &&
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' &&
+          steps.metadata.outputs.dependency-names != '' &&
+          !contains(steps.metadata.outputs.dependency-names, ',') &&
+          steps.metadata.outputs.maintainer-changes == 'false'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           github-token: ${{ secrets.mytoken }}
+          script: |
+            const expected = context.payload.pull_request;
+            const { data: current } = await github.rest.pulls.get({
+              ...context.repo, pull_number: expected.number
+            });
+            if (current.state !== 'open' || current.head.sha !== expected.head.sha ||
+                current.user.login !== 'dependabot[bot]' ||
+                current.head.repo.full_name !== context.payload.repository.full_name) {
+              core.info('Skipping changed or ineligible Dependabot PR.');
+              return;
+            }
+            await github.rest.pulls.createReview({
+              ...context.repo,
+              pull_number: current.number,
+              commit_id: expected.head.sha,
+              event: 'APPROVE',
+              body: '@dependabot merge'
+            });

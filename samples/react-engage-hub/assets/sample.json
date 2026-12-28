@@ -56,14 +56,13 @@
         "gitHubAccount": "Sandeep-FED",
         "pictureUrl": "https://github.com/Sandeep-FED.png",
         "name": "Sandeep P S"
-      },
-      {
-        "gitHubAccount": "Azure/azure-sdk-for-js/tree/main/sdk/openai/openai",
-        "pictureUrl": "https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/openai/openai.png",
-        "name": "AOAI SDK"
       }
     ],
     "references": [
+      {
+        "name": "AOAI SDK",
+        "url": "https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/openai/openai"
+      },
       {
         "name": "Build your first SharePoint client-side web part",
         "description": "Client-side web parts are client-side components that run in the context of a SharePoint page. Client-side web parts can be deployed to SharePoint environments that support the SharePoint Framework. You can also use modern JavaScript web frameworks, tools, and libraries to build them.",

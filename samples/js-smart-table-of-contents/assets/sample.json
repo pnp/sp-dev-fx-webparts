@@ -1,7 +1,7 @@
 [
   {
     "$schema": "https://pnp.github.io/sp-dev-fx-webparts/samples/sample.schema.json",
-    "name": "js-smart-table-of-contents",
+    "name": "pnp-sp-dev-spfx-web-parts-js-smart-table-of-contents",
     "source": "pnp",
     "title": "Smart Table of Contents",
     "shortDescription": "Advanced Smart Table of Contents web part for modern SharePoint pages.",
