@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "47f8eb0a-27a6-44d9-b597-475720ec2f63",
+  "alias": "MySharedContentWebPart",
+  "componentType": "WebPart",
+
+  "version": "*",
+  "manifestVersion": 2,
+
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": true,
+
+  "preconfiguredEntries": [{
+    "groupId": "cde3bb78-b789-40e6-b6e2-79dec9bbe923",
+    "group": { "default": "CopilotGovernance" },
+    "title": { "default": "My Shared Content" },
+    "description": { "default": "See what you have shared broadly and tighten it before Copilot surfaces it. Part of CopilotGovernance. Runs as you, no admin consent." },
+    "officeFabricIconFontName": "Share",
+    "properties": {
+      "title": "My shared content",
+      "showTitle": true,
+      "scope": "onedrive",
+      "includeSharePoint": true,
+      "externalOnly": false,
+      "showInsight": true,
+      "maxItems": 25,
+      "showTenantTool": true,
+      "tenantToolLabel": "User Access Explorer",
+      "tenantToolUrl": "https://github.com/gvijaikumar9/UserAccessExplorer",
+      "showBorder": false,
+      "backgroundMode": "transparent",
+      "backgroundColor": "#eef3f8"
+    }
+  }]
+}

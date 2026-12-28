@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "react-my-shared-content-client-side-solution",
+    "id": "62e661b7-2093-4706-b5fa-6a873a928d2c",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "webApiPermissionRequests": [
+      { "resource": "Microsoft Graph", "scope": "Files.Read.All" },
+      { "resource": "Microsoft Graph", "scope": "Sites.Read.All" },
+      { "resource": "Microsoft Graph", "scope": "Files.ReadWrite.All" }
+    ],
+    "developer": {
+      "name": "Vijay Gilakattula",
+      "websiteUrl": "https://github.com/gvijaikumar9/react-my-shared-content",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Part of CopilotGovernance. A self-service web part that shows a user their own over-shared content and lets them tighten it, before Copilot surfaces it."
+      },
+      "longDescription": {
+        "default": "My Shared Content is the end-user tier of the CopilotGovernance toolkit. It shows the signed-in user which items are shared broadly across their OneDrive and the SharePoint sites they work in - with everyone in the company, through company-wide or anyone-with-the-link links, or with external people - resolved into plain language and grouped by location. Each removable share carries a one-tap action to stop it; access inherited from a site is flagged as managed at the site level. Runs as the signed-in user through delegated Microsoft Graph permissions, so no tenant admin rights are needed."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "react-my-shared-content Feature",
+        "description": "Activates the My Shared Content web part.",
+        "id": "a531931d-7ca3-47c7-bb13-863e88cfeb47",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/react-my-shared-content.sppkg"
+  }
+}
