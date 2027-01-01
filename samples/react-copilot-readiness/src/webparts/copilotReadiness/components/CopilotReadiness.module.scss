@@ -1,0 +1,157 @@
+// Status / brand accent colours stay fixed — they read on light and dark alike.
+$ok: #1f8a4c;      $okBg: #e4f4ea;
+$review: #b7791f;  $reviewBg: #fbf0db;
+$risk: #c0392b;    $riskBg: #fbe4e1;
+
+// Surface / ink / brand are driven by CSS custom properties so the web part can
+// override them from the SharePoint section theme (dark-section support). The
+// values below are the light-theme fallbacks used when no theme is supplied,
+// so a default white section looks exactly as before.
+.copilotReadiness {
+  --cr-ink: #161b2b;
+  --cr-ink-soft: #515a73;
+  --cr-ink-faint: #8a93ab;
+  --cr-surface: #ffffff;
+  --cr-surface-2: #eef0f6;
+  --cr-line: #e3e6ef;
+  --cr-track: #e7e9f1;
+  --cr-brand: #4f46e5;
+  --cr-brand-soft: #ecebfc;
+  --cr-shadow: rgba(22, 27, 43, .08);
+
+  color: var(--cr-ink);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+
+  * { box-sizing: border-box; }
+
+  .top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+  }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--cr-brand); font-weight: 700; margin: 0 0 6px; }
+  .title { font-size: 26px; line-height: 1.1; margin: 0; letter-spacing: -.02em; font-weight: 800; }
+
+  .seg {
+    display: inline-flex; background: var(--cr-surface-2); border: 1px solid var(--cr-line); border-radius: 10px; padding: 3px; gap: 2px;
+    button {
+      font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border: 0; background: transparent;
+      color: var(--cr-ink-soft); padding: 7px 16px; border-radius: 7px;
+      &[aria-pressed="true"] { background: var(--cr-surface); color: var(--cr-ink); box-shadow: 0 1px 2px var(--cr-shadow); }
+    }
+  }
+
+  .muted { color: var(--cr-ink-faint); font-size: 14px; }
+  .error { color: $risk; font-size: 14px; background: $riskBg; padding: 12px 14px; border-radius: 10px; }
+
+  .ctx { font-size: 13px; color: var(--cr-ink-soft); margin: 18px 0 0; b { color: var(--cr-ink); font-weight: 700; } }
+  .live { display: inline-flex; align-items: center; gap: 6px; color: $ok; font-weight: 700; }
+  .liveDot { width: 7px; height: 7px; border-radius: 50%; background: $ok; display: inline-block; }
+
+  // ---- hero ----
+  .hero {
+    margin-top: 14px; background: var(--cr-surface); border: 1px solid var(--cr-line); border-radius: 16px; box-shadow: 0 1px 3px var(--cr-shadow);
+    padding: 24px; display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center;
+  }
+  .heroBody { min-width: 0; }
+  .heroSub { margin: 14px 0 0; font-size: 14px; color: var(--cr-ink-soft); max-width: 52ch; }
+  .previewNote { margin: 10px 0 0; font-size: 12px; color: var(--cr-ink-faint); font-style: italic; max-width: 52ch; }
+
+  .verdict { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; padding: 7px 14px; border-radius: 999px; }
+  .verdictOk { color: $ok; background: $okBg; } .verdictReview { color: $review; background: $reviewBg; } .verdictRisk { color: $risk; background: $riskBg; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+
+  // ---- distribution (tenant) ----
+  .dist { display: flex; flex-direction: column; gap: 14px; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip { display: flex; flex-direction: column; gap: 2px; padding: 9px 14px; border-radius: 11px; background: var(--cr-surface-2); min-width: 92px; }
+  .chipN { font-size: 22px; font-weight: 800; line-height: 1; } .chipL { font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+  .chipOk { .chipN, .chipL { color: $ok; } } .chipReview { .chipN, .chipL { color: $review; } } .chipRisk { .chipN, .chipL { color: $risk; } }
+  .distbar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--cr-track); i { display: block; height: 100%; } }
+  .barOk { background: $ok; } .barReview { background: $review; } .barRisk { background: $risk; }
+
+  // ---- gauge ----
+  .gauge { position: relative; width: 148px; height: 148px; flex: none; }
+  .gaugeSm { width: 116px; height: 116px; }
+  .gauge svg { transform: rotate(-90deg); display: block; width: 100%; height: 100%; }
+  .track { stroke: var(--cr-track); }
+  .val { transition: stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1), stroke .6s ease; stroke-linecap: round; }
+  .bandOk { stroke: $ok; background: $ok; } .bandReview { stroke: $review; background: $review; } .bandRisk { stroke: $risk; background: $risk; }
+  .gaugeCenter { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .gaugeNum { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+  .gaugeSm .gaugeNum { font-size: 32px; }
+  .gaugeDen { font-size: 11px; color: var(--cr-ink-faint); font-weight: 600; margin-top: 3px; }
+
+  // ---- signals ----
+  .secLabel { margin: 26px 0 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--cr-ink-faint); font-weight: 700; }
+  .signals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .sig { background: var(--cr-surface); border: 1px solid var(--cr-line); border-radius: 13px; padding: 16px; box-shadow: 0 1px 2px var(--cr-shadow); }
+  .sigRisk { border-color: $risk; }
+  .sigHead { display: flex; align-items: center; gap: 10px; }
+  .sigIco { width: 30px; height: 30px; flex: none; border-radius: 8px; background: var(--cr-brand-soft); color: var(--cr-brand); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .sigName { font-size: 13.5px; font-weight: 700; flex: 1; line-height: 1.2; }
+  .sigVal { font-size: 26px; font-weight: 800; margin: 12px 0 2px; letter-spacing: -.02em; }
+  .sigWhy { font-size: 12.5px; color: var(--cr-ink-soft); line-height: 1.45; margin: 0; }
+  .inkOk { color: $ok; } .inkReview { color: $review; } .inkRisk { color: $risk; } .inkPending { color: var(--cr-ink-faint); }
+
+  .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; }
+  .pillOk { color: $ok; background: $okBg; } .pillReview { color: $review; background: $reviewBg; } .pillRisk { color: $risk; background: $riskBg; }
+  .pillPending { color: var(--cr-ink-faint); background: var(--cr-surface-2); }
+  .sigPending { opacity: .72; }
+
+  .drillToggle { margin-top: 12px; font: inherit; font-size: 12px; font-weight: 700; color: var(--cr-brand); background: none; border: 0; cursor: pointer; padding: 0; }
+  .drill { margin-top: 10px; border-top: 1px solid var(--cr-line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .drillItem { display: flex; flex-direction: column; gap: 1px; text-decoration: none; color: inherit; padding: 6px 8px; border-radius: 7px; &:hover { background: var(--cr-surface-2); } }
+  .drillTitle { font-size: 13px; font-weight: 600; color: var(--cr-ink); }
+  .drillDetail { font-size: 11.5px; color: var(--cr-ink-faint); }
+  .drillHint { font-size: 12px; color: var(--cr-ink-faint); margin: 0; }
+
+  // ---- fix-first ----
+  .fix { margin-top: 14px; background: var(--cr-surface); border: 1px solid var(--cr-line); border-radius: 13px; padding: 18px 18px 8px; box-shadow: 0 1px 2px var(--cr-shadow);
+    h3 { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
+  }
+  .fixLead { margin: 0 0 10px; font-size: 12.5px; color: var(--cr-ink-faint); }
+  .fixList { margin: 0; padding: 0; list-style: none; counter-reset: f;
+    li { counter-increment: f; display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--cr-line); font-size: 13.5px; color: var(--cr-ink-soft);
+      &:first-child { border-top: none; }
+      &::before { content: counter(f); flex: none; width: 22px; height: 22px; border-radius: 7px; background: var(--cr-brand-soft); color: var(--cr-brand); font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+    }
+  }
+  .fixDone { text-align: center; color: $ok; font-weight: 700; font-size: 13.5px; padding: 14px 0; }
+
+  .back { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13px; font-weight: 700; color: var(--cr-brand); background: none; border: 0; cursor: pointer; padding: 0; margin: 4px 0 2px; }
+
+  // ---- tenant table ----
+  .table { margin-top: 0; background: var(--cr-surface); border: 1px solid var(--cr-line); border-radius: 14px; box-shadow: 0 1px 2px var(--cr-shadow); overflow: hidden; }
+  .thead, .row { display: grid; grid-template-columns: 1fr 140px 1.2fr 100px; gap: 14px; align-items: center; padding: 13px 18px; }
+  .thead { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--cr-ink-faint); font-weight: 700; border-bottom: 1px solid var(--cr-line); background: var(--cr-surface-2); }
+  .alignEnd { text-align: right; }
+  .row { border: 0; border-top: 1px solid var(--cr-line); cursor: pointer; background: transparent; width: 100%; text-align: left; font: inherit; color: inherit;
+    &:first-of-type { border-top: 0; }
+    &:hover { background: var(--cr-surface-2); }
+  }
+  .cellSite { display: flex; flex-direction: column; }
+  .rowName { font-size: 14px; font-weight: 700; } .rowUrl { font-size: 11.5px; color: var(--cr-ink-faint); }
+  .cellScore { display: flex; align-items: center; gap: 9px; }
+  .sv { font-size: 16px; font-weight: 800; width: 26px; }
+  .meter { flex: 1; height: 7px; border-radius: 999px; background: var(--cr-track); overflow: hidden; i { display: block; height: 100%; border-radius: 999px; } }
+  .cellRisk { font-size: 12.5px; color: var(--cr-ink-soft); display: flex; align-items: center; gap: 8px; min-width: 0;
+    span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+  .cellScan { font-size: 12px; color: var(--cr-ink-faint); text-align: right; }
+  .chev { color: var(--cr-ink-faint); }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .signals { grid-template-columns: 1fr; }
+    .thead { display: none; }
+    .row { grid-template-columns: 1fr auto; gap: 8px 12px; }
+    .cellScan { display: none; }
+    .cellRisk { grid-column: 1 / -1; }
+  }
+
+  // Respect reduced-motion: no gauge sweep. Also lands the layout in its final
+  // state on first paint, so full-page screenshots never catch a mid-animation frame.
+  @media (prefers-reduced-motion: reduce) {
+    .val { transition: none; }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "7b2e4d10-5c6f-4a8b-9e01-2f3a4b5c6d7e",
+  "alias": "CopilotReadinessWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+
+  "preconfiguredEntries": [{
+    "groupId": "cf066440-0614-43d6-98ae-0b31cf14c7c3",
+    "group": { "default": "Advanced" },
+    "title": { "default": "Copilot Readiness" },
+    "description": { "default": "A Copilot readiness score for this site or the tenant, from oversharing and unlabeled-data signals." },
+    "officeFabricIconFontName": "Shield",
+    "properties": {
+      "scope": "site",
+      "governanceListUrl": "",
+      "wEveryone": 20,
+      "wAnon": 18,
+      "wUnlabeled": 18,
+      "wGuests": 10,
+      "wInherit": 10,
+      "wStale": 8,
+      "readyAt": 80,
+      "attentionAt": 50
+    }
+  }]
+}

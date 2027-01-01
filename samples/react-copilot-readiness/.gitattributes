@@ -1,0 +1,10 @@
+# Normalize line endings: store text as LF in the repo, check out native on Windows.
+* text=auto
+
+# Keep shell/PowerShell and config line endings stable.
+*.ps1 text eol=crlf
+*.sh  text eol=lf
+*.json text
+*.ts  text
+*.tsx text
+*.scss text

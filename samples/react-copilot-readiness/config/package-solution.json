@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "copilot-readiness-client-side-solution",
+    "id": "3f9a7c21-8b14-4e6a-9d2f-1a2b3c4d5e6f",
+    "version": "1.0.2.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "Sites.Read.All"
+      }
+    ],
+    "developer": {
+      "name": "Vijay Kumar G",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": ""
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "A Copilot readiness score for a SharePoint site or the whole tenant."
+      },
+      "longDescription": {
+        "default": "Surfaces oversharing, external access and unlabeled-data signals as a single readiness score. Site scope reads the current site live; Tenant scope reads a pre-computed governance list written by a scheduled collector."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "copilot-readiness Feature",
+        "description": "Deploys the Copilot Readiness web part.",
+        "id": "a1c2e3f4-1b2c-4d5e-8f90-0123456789ab",
+        "version": "1.0.0.0",
+        "componentIds": [
+          "7b2e4d10-5c6f-4a8b-9e01-2f3a4b5c6d7e"
+        ]
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/copilot-readiness.sppkg"
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "pnp-sp-dev-spfx-web-parts-react-copilot-readiness",
+    "source": "pnp",
+    "title": "Copilot Readiness (CopilotGovernance)",
+    "shortDescription": "A single readiness score for a SharePoint site, or the whole tenant, built from six governance signals (oversharing, external access, unlabeled data), so you can see what Microsoft 365 Copilot would over-surface before you turn it on. This site scope scans live; Tenant scope reads a list a nightly collector writes.",
+    "url": "https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/react-copilot-readiness",
+    "longDescription": [
+      "Copilot Readiness is the admin and site-owner tier of the CopilotGovernance toolkit. It scores how ready a SharePoint site, or the whole tenant, is for Microsoft 365 Copilot, from six governance signals: Everyone / EEEU grants, anonymous sharing links, unlabeled documents, guest users, broken permission inheritance, and stale documents. Each signal resolves to ok, review, or risk, and the score is 100 minus the sum of weight times factor (risk 1, review 0.5, ok 0), with property-pane controlled weights and verdict thresholds. It has two scopes: This site reads the current site live client-side with PnPjs and Microsoft Graph (anonymous links come from the delegated MSGraphClientV3, batched per item), so a site owner can run it with no admin rights; Tenant reads a governance list that a scheduled PowerShell collector writes, one scored row per site, so a tenant-wide scan never runs on page load. The rule is: the web part reads, the collector computes. The included collector (Update-CopilotReadiness.ps1) enumerates sites, computes the same six signals server-side, scores each, and upserts rows into the governance list, which it creates automatically on first run. It is the site and tenant companion to My Shared Content, the per-user self-service tier of the same toolkit."
+    ],
+    "creationDateTime": "2027-01-01",
+    "updateDateTime": "2027-01-01",
+    "products": [
+      "SharePoint",
+      "Microsoft 365 Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.18.2"
+      }
+    ],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/sp-dev-fx-webparts/raw/main/samples/react-copilot-readiness/assets/screenshot.png",
+        "alt": "Copilot Readiness web part in This site scope: a readiness gauge, a Ready for Copilot verdict, and six governance signal cards"
+      },
+      {
+        "type": "image",
+        "order": 101,
+        "url": "https://github.com/pnp/sp-dev-fx-webparts/raw/main/samples/react-copilot-readiness/assets/tenant.png",
+        "alt": "Copilot Readiness web part in Tenant scope: an aggregate gauge and a table of sites sorted highest risk first"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "gvijaikumar9",
+        "name": "Vijay Kumar Gilakattula",
+        "pictureUrl": "https://github.com/gvijaikumar9.png"
+      }
+    ],
+    "references": [
+      {
+        "name": "Build your first SharePoint client-side web part",
+        "description": "Client-side web parts are client-side components that run in the context of a SharePoint page.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/get-started/build-a-hello-world-web-part"
+      },
+      {
+        "name": "Use the MSGraphClientV3 to connect to Microsoft Graph",
+        "description": "Calling Microsoft Graph from a SharePoint Framework web part with delegated permissions.",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/use-msgraph"
+      },
+      {
+        "name": "PnPjs",
+        "description": "Libraries for consuming SharePoint, Microsoft Graph, and Office 365 REST APIs.",
+        "url": "https://pnp.github.io/pnpjs/"
+      }
+    ]
+  }
+]
