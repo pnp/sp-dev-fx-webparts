@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.4",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.12.0"
+    },
+    "version": "1.18.2",
+    "libraryName": "copilot-readiness",
+    "libraryId": "3f9a7c21-8b14-4e6a-9d2f-1a2b3c4d5e6f",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "copilot-readiness",
+    "solutionShortDescription": "Copilot Readiness score for a SharePoint site or the whole tenant",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}
